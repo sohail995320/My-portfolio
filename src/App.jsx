@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import photo from './photo.js'
-import PIMG from './projectImages.js'
 
 const ROLES = ['Websites that win customers', 'Web apps & dashboards', 'AI/ML solutions', 'Booking & ledger systems', 'SEO & Google presence']
 const SKILLS = ['Python', 'scikit-learn', 'pandas', 'Streamlit', 'React', 'TypeScript', 'JavaScript', 'Firebase', 'Supabase', 'Tailwind CSS', 'Git & GitHub', 'MySQL']
 const PROJECTS = [
-  { name: 'HealthPredict AI', tag: 'ML · Healthcare · Group project (team of 3)', hue: 160, desc: 'Diabetes and heart-disease prediction with Random Forest pipelines, trained in notebooks and served through a Streamlit app.', tech: ['Python', 'scikit-learn', 'Streamlit'], live: null, code: 'https://github.com/sohail995320/healthpredict-ai', featured: true, outcome: 'Two disease-risk models, notebook to live app', mock: 'health' },
-  { name: 'Sahulat سہولت', tag: 'Health Platform · Dir, Pakistan', hue: 190, desc: '“Har sahulat, ek jagah” — bilingual Urdu/English doctor discovery and appointment booking with clinic dashboards, tokens and WhatsApp.', tech: ['React', 'Firebase', 'Firestore'], live: 'https://sohail995320.github.io/sahulat/', code: 'https://github.com/sohail995320/sahulat', featured: true, outcome: 'Patients book in Urdu, clinics manage tokens live', img: PIMG.sahulat },
-  { name: 'Mustaqim Air Services', tag: 'Travel Platform · Timergara', hue: 210, desc: 'Bilingual travel-agency platform: bookings, customer portal, payments, ledger, reports and PDF/Excel exports.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://mustaqim-air-services.web.app/', code: 'https://github.com/sohail995320/mustaqim-air-services', outcome: 'Indexed on Google, bookings to ledger in one system', img: PIMG.mustaqim },
-  { name: 'Smart Ledger', tag: 'SaaS · Bilingual Khata', hue: 150, desc: 'English/Urdu ledger SaaS for small businesses — customers, suppliers, balances, reversals and printable statements with row-level security.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://still-feather-a923.sohailkhan995320.workers.dev/', code: 'https://github.com/sohail995320/smart-ledger', outcome: 'Khata, balances and statements without paper registers', mock: 'ledger' },
-  { name: 'Bilal Field Support', tag: 'Client Website · Saudi Arabia', hue: 35, desc: 'English/Arabic RTL business website for a Saudi field-support company — 8 services, request form and WhatsApp contact.', tech: ['React', 'TypeScript', 'Firebase'], live: 'https://bilal-field-support.web.app/', code: 'https://github.com/sohail995320/bilal-field-support', outcome: 'Saudi client live on Google with Arabic RTL site', img: PIMG.bilal },
-  { name: 'School Management System', tag: 'Full-Stack Practice Project', hue: 260, desc: 'School administration system with tested workflows, built solo as a full-stack practice project.', tech: ['Node.js', 'PostgreSQL'], live: null, code: 'https://github.com/sohail995320/school-management', outcome: '36/36 workflow tests passing', mock: 'school' },
-  { name: 'Kygnus PK', tag: 'Client Website · Engine Oils', hue: 20, desc: 'Product website for an engine-oil brand with catalogue pages and contact flow.', tech: ['HTML', 'CSS', 'JavaScript'], live: 'https://sohail995320.github.io/kygnus-pk/', code: 'https://github.com/sohail995320/kygnus-pk', outcome: 'Client product catalogue live on GitHub Pages', img: PIMG.kygnus },
+  { name: 'HealthPredict AI', icon: 'pulse', cat: 'AI / ML · Healthcare', tag: 'ML · Healthcare · Group project (team of 3)', hue: 160, desc: 'Diabetes and heart-disease prediction with Random Forest pipelines, trained in notebooks and served through a Streamlit app.', tech: ['Python', 'scikit-learn', 'Streamlit'], live: null, code: 'https://github.com/sohail995320/healthpredict-ai', featured: true, outcome: 'Two disease-risk models, notebook to live app' },
+  { name: 'Sahulat سہولت', icon: 'calendar', cat: 'Health Platform · Dir', tag: 'Health Platform · Dir, Pakistan', hue: 190, desc: '“Har sahulat, ek jagah” — bilingual Urdu/English doctor discovery and appointment booking with clinic dashboards, tokens and WhatsApp.', tech: ['React', 'Firebase', 'Firestore'], live: 'https://sohail995320.github.io/sahulat/', code: 'https://github.com/sohail995320/sahulat', featured: true, outcome: 'Patients book in Urdu, clinics manage tokens live' },
+  { name: 'Mustaqim Air Services', icon: 'plane', cat: 'Travel Platform · Timergara', tag: 'Travel Platform · Timergara', hue: 210, desc: 'Bilingual travel-agency platform: bookings, customer portal, payments, ledger, reports and PDF/Excel exports.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://mustaqim-air-services.web.app/', code: 'https://github.com/sohail995320/mustaqim-air-services', outcome: 'Indexed on Google, bookings to ledger in one system' },
+  { name: 'Smart Ledger', icon: 'ledger', cat: 'SaaS · Bilingual Khata', tag: 'SaaS · Bilingual Khata', hue: 150, desc: 'English/Urdu ledger SaaS for small businesses — customers, suppliers, balances, reversals and printable statements with row-level security.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://still-feather-a923.sohailkhan995320.workers.dev/', code: 'https://github.com/sohail995320/smart-ledger', outcome: 'Khata, balances and statements without paper registers' },
+  { name: 'Bilal Field Support', icon: 'shield', cat: 'Client Website · Saudi Arabia', tag: 'Client Website · Saudi Arabia', hue: 35, desc: 'English/Arabic RTL business website for a Saudi field-support company — 8 services, request form and WhatsApp contact.', tech: ['React', 'TypeScript', 'Firebase'], live: 'https://bilal-field-support.web.app/', code: 'https://github.com/sohail995320/bilal-field-support', outcome: 'Saudi client live on Google with Arabic RTL site' },
+  { name: 'School Management System', icon: 'school', cat: 'Full-Stack System', tag: 'Full-Stack Practice Project', hue: 260, desc: 'School administration system with tested workflows, built solo as a full-stack practice project.', tech: ['Node.js', 'PostgreSQL'], live: null, code: 'https://github.com/sohail995320/school-management', outcome: '36/36 workflow tests passing' },
+  { name: 'Kygnus PK', icon: 'droplet', cat: 'Client Website · Engine Oils', tag: 'Client Website · Engine Oils', hue: 20, desc: 'Product website for an engine-oil brand with catalogue pages and contact flow.', tech: ['HTML', 'CSS', 'JavaScript'], live: 'https://sohail995320.github.io/kygnus-pk/', code: 'https://github.com/sohail995320/kygnus-pk', outcome: 'Client product catalogue live on GitHub Pages' },
 ]
 
 function useReveal() {
@@ -47,6 +46,12 @@ const ICONS = {
   target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-5a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0-3.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Z',
   grad: 'M2 9l10-5 10 5-10 5L2 9Zm4 2.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v6',
   lang: 'M4 6h9M8.5 4v2c0 4-2.5 7.5-5.5 9.5M6 9c1.2 2.8 3.6 5.4 6.5 6.8M13 20l4.5-9L22 20m-7.8-3h6.6',
+  pulse: 'M3 12h4l2.5-6 4 12 2.5-6H21M12 21s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 9.3 6C19 16.4 12 21 12 21Z',
+  calendar: 'M5 5h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm-1 5h16M8 3v4m8-4v4m-8 7h3m2 0h3',
+  plane: 'M22 2L11 13M22 2l-7 20-4-9-9-4 20-7Z',
+  shield: 'M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Zm-3.5 9l2.5 2.5 4.5-5',
+  school: 'M4 21V8l8-5 8 5v13M2 21h20M12 21v-6m-5 6v-9m10 9v-9',
+  droplet: 'M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Zm-3 11a3 3 0 0 0 3 3',
   bolt: 'M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z',
 }
 
@@ -116,13 +121,14 @@ function Magnetic({ children, className, href }) {
   return <a ref={ref} className={className + ' magnetic'} href={href} onMouseMove={move} onMouseLeave={() => ref.current.style.transform = ''}>{children}</a>
 }
 
-function ProjectMock({ p }) {
+function ProjectCover({ p }) {
   return (
-    <div className={`mock mock-${p.mock}`} role="img" aria-label={`${p.name} interface preview`}>
-      <div className="mock-bar"><span /><span /><span /><em>{p.name}</em></div>
-      {p.mock === 'health' && <div className="mock-body mock-health"><div className="mock-label">DIABETES RISK · HEART RISK</div><svg viewBox="0 0 260 64" aria-hidden="true"><path className="pulse-line" d="M2 36h42l10-18 16 34 13-24 8 8h38l10-20 16 36 13-24 8 8h82" /><circle cx="83" cy="28" r="5" /><circle cx="207" cy="28" r="5" /></svg><div className="mock-metrics"><span>Random Forest</span><strong>Risk score</strong><span>Streamlit</span></div></div>}
-      {p.mock === 'ledger' && <div className="mock-body mock-ledger"><div className="mock-label">CUSTOMER KHATA · BALANCE</div>{[['Ali Traders','Rs 48,500'],['City Suppliers','Rs 12,750'],['Walk-in sales','Rs 9,300']].map(([n,a]) => <div className="ledger-row" key={n}><span>{n}</span><strong>{a}</strong></div>)}<div className="ledger-total"><span>Statement ready</span><strong>Print / PDF</strong></div></div>}
-      {p.mock === 'school' && <div className="mock-body mock-school"><div className="mock-label">STUDENTS · ATTENDANCE TODAY</div>{[['Class 8-A','92%'],['Class 9-B','88%'],['Class 10-A','96%']].map(([n,a]) => <div className="school-row" key={n}><span>{n}</span><i><b style={{ width: a }} /></i><strong>{a}</strong></div>)}<div className="mock-metrics"><span>Admissions</span><span>Fees</span><span>Reports</span></div></div>}
+    <div className="cover" role="img" aria-label={`${p.name} cover art`}>
+      <span className="cover-orb a" aria-hidden="true" /><span className="cover-orb b" aria-hidden="true" />
+      <span className="cover-ring" aria-hidden="true" />
+      <span className="cover-icon"><I d={ICONS[p.icon]} /></span>
+      <strong className="cover-name">{p.name}</strong>
+      <span className="cover-cat">{p.cat}</span>
     </div>
   )
 }
@@ -209,7 +215,7 @@ export default function App() {
           <figure className="photo-wrap reveal in tilt-glare" onMouseMove={tilt} onMouseLeave={untilt}>
             <div className="photo-ring" aria-hidden="true" />
             <div className="photo-frame"><img src={photo} alt="Sohail Khan" width="800" height="1000" /></div>
-            <figcaption className="photo-card"><strong>COMSATS Abbottabad</strong><span>BS Software Engineering · Entering 5th semester, 1 Feb 2027</span></figcaption>
+            <figcaption className="photo-card"><strong>BS Software Engineering · COMSATS</strong><span>Entering 5th semester · 1 Feb 2027</span></figcaption>
           </figure>
         </section>
         <div className="big-marquee" aria-hidden="true"><div className="big-track">{[0,1].map(k => <span key={k}>DIGITAL SOLUTIONS <b>✦</b> WEBSITES <b>✦</b> AI/ML <b>✦</b> BUSINESS SYSTEMS <b>✦</b> </span>)}</div></div>
@@ -241,12 +247,18 @@ export default function App() {
           <div className="projects">
             {PROJECTS.map((p, i) => (
               <article key={p.name} className={`project reveal tilt-glare ${p.featured ? 'featured' : ''}`} style={{ transitionDelay: `${(i % 3) * 90}ms` }} onMouseMove={tilt} onMouseLeave={untilt}>
-                <div className="part" style={{ '--hue': p.hue }} aria-hidden="true">{p.img ? <img src={p.img} alt="" loading="lazy" /> : (<ProjectMock p={p} />)}</div>
+                <div className="part" style={{ '--hue': p.hue }}><ProjectCover p={p} /></div>
                 <p className="ptag">{p.tag}</p><h3>{p.name}</h3><p>{p.desc}</p>
                 <p className="outcome">{p.outcome}</p><div className="tech">{p.tech.map(t => <span key={t}>{t}</span>)}</div>
                 <div className="plinks">{p.live && <a href={p.live} target="_blank" rel="noreferrer">Live site ↗</a>}<a href={p.code} target="_blank" rel="noreferrer">Code ↗</a></div>
               </article>
             ))}
+            <a className="project cta-card reveal tilt-glare" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project" onMouseMove={tilt} onMouseLeave={untilt}>
+              <span className="cta-plus" aria-hidden="true">+</span>
+              <h3>Your idea here</h3>
+              <p>Website, app, AI solution or complete business system — let's build it together.</p>
+              <span className="cta-go">Start your project →</span>
+            </a>
           </div>
         </section>
 
