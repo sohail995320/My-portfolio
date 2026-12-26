@@ -64,14 +64,18 @@ function Particles() {
     const cv = ref.current, ctx = cv.getContext('2d')
     let w, h, pts = [], raf, mouse = { x: -999, y: -999 }
     const resize = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 1.5)
+      const dpr = 1
       w = innerWidth; h = innerHeight
       cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px'
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const n = Math.min(90, Math.floor(w * h / 16000))
+      const n = w < 768 ? 22 : Math.min(45, Math.floor(w * h / 32000))
       pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.8 + .6 }))
     }
-    const draw = () => {
+    let last = 0
+    const draw = (ts = 0) => {
+      raf = requestAnimationFrame(draw)
+      if (ts - last < 33 || scrollY > innerHeight * 1.4) return
+      last = ts
       ctx.clearRect(0, 0, w, h)
       for (const p of pts) {
         const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy
@@ -81,11 +85,10 @@ function Particles() {
         if (p.y < 0 || p.y > h) p.vy *= -1
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fillStyle = 'rgba(52,211,153,.75)'; ctx.fill()
       }
-      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      for (let i = 0; w >= 768 && i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
         const a = pts[i], b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy
         if (d2 < 12100) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.strokeStyle = `rgba(45,212,191,${(1 - d2 / 12100) * .28})`; ctx.stroke() }
       }
-      raf = requestAnimationFrame(draw)
     }
     const move = e => { const t = e.touches ? e.touches[0] : e; mouse = { x: t.clientX, y: t.clientY } }
     const vis = () => { cancelAnimationFrame(raf); if (!document.hidden) draw() }
@@ -226,15 +229,15 @@ function Terminal() {
 }
 
 export default function App() {
-  const [role, setRole] = useState(0); const [typed, setTyped] = useState(''); const [loading, setLoading] = useState(true); const [progress, setProgress] = useState(0); const [preview, setPreview] = useState(null)
-  const glowRef = useRef(null)
+  const [role, setRole] = useState(0); const [typed, setTyped] = useState(''); const [loading, setLoading] = useState(true); const [preview, setPreview] = useState(null)
+  const glowRef = useRef(null); const progRef = useRef(null)
   useReveal()
-  useEffect(() => { const t = setTimeout(() => setLoading(false), reduced() ? 50 : 900); return () => clearTimeout(t) }, [])
+  useEffect(() => { const t = setTimeout(() => setLoading(false), reduced() ? 50 : 450); return () => clearTimeout(t) }, [])
   useEffect(() => {
+    let ticking = false
     const onScroll = () => {
-      const max = document.documentElement.scrollHeight - innerHeight
-      setProgress(max > 0 ? scrollY / max : 0)
-      document.documentElement.style.setProperty('--sy', scrollY + 'px')
+      if (ticking) return; ticking = true
+      requestAnimationFrame(() => { ticking = false; const max = document.documentElement.scrollHeight - innerHeight; if (progRef.current) progRef.current.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})` })
     }
     onScroll(); addEventListener('scroll', onScroll, { passive: true }); return () => removeEventListener('scroll', onScroll)
   }, [])
@@ -251,7 +254,7 @@ export default function App() {
       const card = e.target.closest && e.target.closest('.card,.project,.skill')
       if (card) { const r = card.getBoundingClientRect(); card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%'); card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%') }
     }
-    window.addEventListener('pointermove', move); return () => window.removeEventListener('pointermove', move)
+    if (!matchMedia('(pointer:fine)').matches) return; window.addEventListener('pointermove', move, { passive: true }); return () => window.removeEventListener('pointermove', move)
   }, [])
   const tilt = e => { const r = e.currentTarget.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; e.currentTarget.style.transform = `perspective(900px) rotateY(${x * 9}deg) rotateX(${-y * 9}deg) translateY(-5px) scale(1.015)`; e.currentTarget.style.setProperty('--mx', ((x + .5) * 100) + '%'); e.currentTarget.style.setProperty('--my', ((y + .5) * 100) + '%') }
   const untilt = e => { e.currentTarget.style.transform = '' }
@@ -259,7 +262,7 @@ export default function App() {
   return (
     <div className="page">
       {loading && <div className="preloader" aria-hidden="true"><div className="pre-logo">SK<span>.</span></div><div className="pre-bar"><i /></div><p>SOHAIL KHAN · DIGITAL SOLUTIONS</p></div>}
-      <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
+      <div className="scroll-progress" ref={progRef} aria-hidden="true" />
       <Particles />
       <div className="aurora" aria-hidden="true"><span className="orb o1" /><span className="orb o2" /><span className="orb o3" /><span className="gridbg" /></div>
       <div className="cursor-glow" ref={glowRef} aria-hidden="true" />
