@@ -121,9 +121,9 @@ function Magnetic({ children, className, href }) {
   return <a ref={ref} className={className + ' magnetic'} href={href} onMouseMove={move} onMouseLeave={() => ref.current.style.transform = ''}>{children}</a>
 }
 
-function ProjectCover({ p }) {
+function ProjectCover({ p, onPlay }) {
   return (
-    <div className="cover" role="img" aria-label={`${p.name} cover art`}>
+    <button type="button" className="cover" onClick={() => onPlay(p)} aria-label={`Play live preview of ${p.name}`}>
       <span className="cover-orb a" aria-hidden="true" /><span className="cover-orb b" aria-hidden="true" />
       <span className="cover-ring" aria-hidden="true" />
       <span className="cover-inner">
@@ -131,6 +131,53 @@ function ProjectCover({ p }) {
         <strong className="cover-name">{p.name}</strong>
         <span className="cover-cat">{p.cat}</span>
       </span>
+      <span className="cover-play" aria-hidden="true"><span className="play-tri" /></span>
+      <span className="cover-play-label" aria-hidden="true">{p.live ? '▶ Live preview' : '▶ Animated demo'}</span>
+    </button>
+  )
+}
+
+function DemoPanel({ p }) {
+  if (p.icon === 'pulse') return (
+    <div className="demo demo-health">
+      <p className="demo-label">HEALTHPREDICT AI · LIVE DEMO</p>
+      <svg viewBox="0 0 320 90" className="ecg" aria-hidden="true"><path d="M0 45 H70 L85 20 L100 70 L112 45 H180 L195 15 L210 75 L222 45 H320" /></svg>
+      <div className="demo-metrics"><span>Diabetes risk <strong className="count-a">Low</strong></span><span>Heart risk <strong>Low</strong></span><span>Model <strong>Random Forest</strong></span></div>
+      <p className="demo-note">Two disease-risk models — notebook to Streamlit app. Code on GitHub.</p>
+    </div>
+  )
+  return (
+    <div className="demo demo-school">
+      <p className="demo-label">SCHOOL MANAGEMENT · LIVE DEMO</p>
+      {[['Class 9-B', 92], ['Class 10-A', 88], ['Class 8-C', 95]].map(([c, v], i) => (
+        <div key={c} className="demo-row"><span>{c}</span><i><b style={{ '--w': v + '%', animationDelay: `${i * .35}s` }} /></i><strong>{v}%</strong></div>
+      ))}
+      <p className="demo-note">Attendance & workflows — 36/36 tests passing. Code on GitHub.</p>
+    </div>
+  )
+}
+
+function PreviewModal({ p, onClose }) {
+  useEffect(() => {
+    const esc = e => e.key === 'Escape' && onClose()
+    addEventListener('keydown', esc); document.body.style.overflow = 'hidden'
+    return () => { removeEventListener('keydown', esc); document.body.style.overflow = '' }
+  }, [onClose])
+  return (
+    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label={`${p.name} live preview`}>
+      <div className="modal" onClick={e => e.stopPropagation()}>
+        <div className="modal-bar">
+          <span className="modal-dots" aria-hidden="true"><i /><i /><i /></span>
+          <strong>{p.name}</strong>
+          <span className="modal-url">{p.live ? p.live.replace('https://', '') : 'animated demo'}</span>
+          {p.live && <a className="modal-open" href={p.live} target="_blank" rel="noreferrer">Open full site ↗</a>}
+          {!p.live && <a className="modal-open" href={p.code} target="_blank" rel="noreferrer">GitHub ↗</a>}
+          <button type="button" className="modal-close" onClick={onClose} aria-label="Close preview">✕</button>
+        </div>
+        {p.live
+          ? <iframe className="modal-frame" src={p.live} title={`${p.name} live website`} loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" />
+          : <DemoPanel p={p} />}
+      </div>
     </div>
   )
 }
@@ -152,7 +199,7 @@ function Terminal() {
 }
 
 export default function App() {
-  const [role, setRole] = useState(0); const [typed, setTyped] = useState(''); const [loading, setLoading] = useState(true); const [progress, setProgress] = useState(0)
+  const [role, setRole] = useState(0); const [typed, setTyped] = useState(''); const [loading, setLoading] = useState(true); const [progress, setProgress] = useState(0); const [preview, setPreview] = useState(null)
   const glowRef = useRef(null)
   useReveal()
   useEffect(() => { const t = setTimeout(() => setLoading(false), reduced() ? 50 : 900); return () => clearTimeout(t) }, [])
@@ -249,7 +296,7 @@ export default function App() {
           <div className="projects">
             {PROJECTS.map((p, i) => (
               <article key={p.name} className={`project reveal tilt-glare ${p.featured ? 'featured' : ''}`} style={{ transitionDelay: `${(i % 3) * 90}ms` }} onMouseMove={tilt} onMouseLeave={untilt}>
-                <div className="part" style={{ '--hue': p.hue }}><ProjectCover p={p} /></div>
+                <div className="part" style={{ '--hue': p.hue }}><ProjectCover p={p} onPlay={setPreview} /></div>
                 <p className="ptag">{p.tag}</p><h3>{p.name}</h3><p>{p.desc}</p>
                 <p className="outcome">{p.outcome}</p><div className="tech">{p.tech.map(t => <span key={t}>{t}</span>)}</div>
                 <div className="plinks">{p.live && <a href={p.live} target="_blank" rel="noreferrer">Live site ↗</a>}<a href={p.code} target="_blank" rel="noreferrer">Code ↗</a></div>
@@ -279,6 +326,7 @@ export default function App() {
         </section>
       </main>
       <footer><span>SK<span className="grad">.</span></span><p>© 2026 Sohail Khan · Dir, Pakistan · Built with React</p><a href="#top">Back to top ↑</a></footer>
+      {preview && <PreviewModal p={preview} onClose={() => setPreview(null)} />}
     </div>
   )
 }
