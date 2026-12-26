@@ -79,10 +79,10 @@ export default function Projects() {
               <h3 className="font-['Fraunces'] text-22px font-bold tracking-tight mb-2 text-xl">Task Management Dashboard</h3>
               <p className="text-[#6b8aaa] text-sm line-height-1.7 mb-6">A full-stack productivity app with drag-and-drop task boards, JWT authentication, real-time updates, priority filtering, and deadline tracking. React frontend + Node/Express REST API.</p>
               <div className="flex gap-5 items-center">
-                <a href="YOUR_LIVE_LINK" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#c8f547] hover:text-[#e4ff7a] transition-colors duration-200">
+                <a href="https://github.com/sohail995320" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#c8f547] hover:text-[#e4ff7a] transition-colors duration-200">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z" /></svg> Live Demo
                 </a>
-                <a href="YOUR_GITHUB_LINK" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#6b8aaa] hover:text-[#ddeeff] transition-colors duration-200">
+                <a href="https://github.com/sohail995320" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#6b8aaa] hover:text-[#ddeeff] transition-colors duration-200">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg> GitHub
                 </a>
               </div>
@@ -112,8 +112,8 @@ export default function Projects() {
               <h3 className="font-['Fraunces'] text-22px font-bold tracking-tight mb-2 text-xl">Student Management System</h3>
               <p className="text-[#6b8aaa] text-sm line-height-1.7 mb-6">A Java OOP project with full CRUD operations, Spring Boot REST API, JDBC database connectivity, student records, grade tracking, and course management.</p>
               <div className="flex gap-5 items-center">
-                <a href="YOUR_LIVE_LINK" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#c8f547] hover:text-[#e4ff7a] transition-colors duration-200"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /></svg> Live Demo</a>
-                <a href="YOUR_GITHUB_LINK" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#6b8aaa] hover:text-[#ddeeff] transition-colors duration-200"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg> GitHub</a>
+                <a href="https://github.com/sohail995320" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#c8f547] hover:text-[#e4ff7a] transition-colors duration-200"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /></svg> Live Demo</a>
+                <a href="https://github.com/sohail995320" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#6b8aaa] hover:text-[#ddeeff] transition-colors duration-200"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg> GitHub</a>
               </div>
             </div>
           </article>
@@ -142,8 +142,8 @@ export default function Projects() {
               <h3 className="font-['Fraunces'] text-22px font-bold tracking-tight mb-2 text-xl">E-Commerce Frontend</h3>
               <p className="text-[#6b8aaa] text-sm line-height-1.7 mb-6">Fully responsive e-commerce UI with product listings, cart functionality, search &amp; filter, and smooth animations. Pixel-perfect across all devices.</p>
               <div className="flex gap-5 items-center">
-                <a href="YOUR_LIVE_LINK" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#c8f547] hover:text-[#e4ff7a] transition-colors duration-200">Live Demo</a>
-                <a href="YOUR_GITHUB_LINK" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#6b8aaa] hover:text-[#ddeeff] transition-colors duration-200">GitHub</a>
+                <a href="https://github.com/sohail995320" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#c8f547] hover:text-[#e4ff7a] transition-colors duration-200">Live Demo</a>
+                <a href="https://github.com/sohail995320" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#6b8aaa] hover:text-[#ddeeff] transition-colors duration-200">GitHub</a>
               </div>
             </div>
           </article>
@@ -172,8 +172,8 @@ export default function Projects() {
               <h3 className="font-['Fraunces'] text-22px font-bold tracking-tight mb-2 text-xl">Blog Platform</h3>
               <p className="text-[#6b8aaa] text-sm line-height-1.7 mb-6">A minimal blog with Markdown support, image uploads, and user management. Vanilla JS frontend with an Express + MongoDB backend and clean reading UX.</p>
               <div className="flex gap-5 items-center">
-                <a href="YOUR_LIVE_LINK" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#c8f547] hover:text-[#e4ff7a] transition-colors duration-200">Live Demo</a>
-                <a href="YOUR_GITHUB_LINK" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#6b8aaa] hover:text-[#ddeeff] transition-colors duration-200">GitHub</a>
+                <a href="https://github.com/sohail995320" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#c8f547] hover:text-[#e4ff7a] transition-colors duration-200">Live Demo</a>
+                <a href="https://github.com/sohail995320" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[13px] font-semibold font-['Fira_Code'] text-[#6b8aaa] hover:text-[#ddeeff] transition-colors duration-200">GitHub</a>
               </div>
             </div>
           </article>
