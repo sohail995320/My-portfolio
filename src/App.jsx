@@ -5,12 +5,12 @@ import PIMG from './projectImages.js'
 const ROLES = ['Websites that win customers', 'Web apps & dashboards', 'AI/ML solutions', 'Booking & ledger systems', 'SEO & Google presence']
 const SKILLS = ['Python', 'scikit-learn', 'pandas', 'Streamlit', 'React', 'TypeScript', 'JavaScript', 'Firebase', 'Supabase', 'Tailwind CSS', 'Git & GitHub', 'MySQL']
 const PROJECTS = [
-  { name: 'HealthPredict AI', tag: 'ML · Healthcare · Group project (team of 3)', hue: 160, desc: 'Diabetes and heart-disease prediction with Random Forest pipelines, trained in notebooks and served through a Streamlit app.', tech: ['Python', 'scikit-learn', 'Streamlit'], live: null, code: 'https://github.com/sohail995320/healthpredict-ai', featured: true, outcome: 'Two disease-risk models, notebook to live app' },
+  { name: 'HealthPredict AI', tag: 'ML · Healthcare · Group project (team of 3)', hue: 160, desc: 'Diabetes and heart-disease prediction with Random Forest pipelines, trained in notebooks and served through a Streamlit app.', tech: ['Python', 'scikit-learn', 'Streamlit'], live: null, code: 'https://github.com/sohail995320/healthpredict-ai', featured: true, outcome: 'Two disease-risk models, notebook to live app', mock: 'health' },
   { name: 'Sahulat سہولت', tag: 'Health Platform · Dir, Pakistan', hue: 190, desc: '“Har sahulat, ek jagah” — bilingual Urdu/English doctor discovery and appointment booking with clinic dashboards, tokens and WhatsApp.', tech: ['React', 'Firebase', 'Firestore'], live: 'https://sohail995320.github.io/sahulat/', code: 'https://github.com/sohail995320/sahulat', featured: true, outcome: 'Patients book in Urdu, clinics manage tokens live', img: PIMG.sahulat },
   { name: 'Mustaqim Air Services', tag: 'Travel Platform · Timergara', hue: 210, desc: 'Bilingual travel-agency platform: bookings, customer portal, payments, ledger, reports and PDF/Excel exports.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://mustaqim-air-services.web.app/', code: 'https://github.com/sohail995320/mustaqim-air-services', outcome: 'Indexed on Google, bookings to ledger in one system', img: PIMG.mustaqim },
-  { name: 'Smart Ledger', tag: 'SaaS · Bilingual Khata', hue: 150, desc: 'English/Urdu ledger SaaS for small businesses — customers, suppliers, balances, reversals and printable statements with row-level security.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://still-feather-a923.sohailkhan995320.workers.dev/', code: 'https://github.com/sohail995320/smart-ledger', outcome: 'Khata, balances and statements without paper registers' },
+  { name: 'Smart Ledger', tag: 'SaaS · Bilingual Khata', hue: 150, desc: 'English/Urdu ledger SaaS for small businesses — customers, suppliers, balances, reversals and printable statements with row-level security.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://still-feather-a923.sohailkhan995320.workers.dev/', code: 'https://github.com/sohail995320/smart-ledger', outcome: 'Khata, balances and statements without paper registers', mock: 'ledger' },
   { name: 'Bilal Field Support', tag: 'Client Website · Saudi Arabia', hue: 35, desc: 'English/Arabic RTL business website for a Saudi field-support company — 8 services, request form and WhatsApp contact.', tech: ['React', 'TypeScript', 'Firebase'], live: 'https://bilal-field-support.web.app/', code: 'https://github.com/sohail995320/bilal-field-support', outcome: 'Saudi client live on Google with Arabic RTL site', img: PIMG.bilal },
-  { name: 'School Management System', tag: 'Full-Stack Practice Project', hue: 260, desc: 'School administration system with tested workflows, built solo as a full-stack practice project.', tech: ['Node.js', 'PostgreSQL'], live: null, code: 'https://github.com/sohail995320/school-management', outcome: '36/36 workflow tests passing' },
+  { name: 'School Management System', tag: 'Full-Stack Practice Project', hue: 260, desc: 'School administration system with tested workflows, built solo as a full-stack practice project.', tech: ['Node.js', 'PostgreSQL'], live: null, code: 'https://github.com/sohail995320/school-management', outcome: '36/36 workflow tests passing', mock: 'school' },
   { name: 'Kygnus PK', tag: 'Client Website · Engine Oils', hue: 20, desc: 'Product website for an engine-oil brand with catalogue pages and contact flow.', tech: ['HTML', 'CSS', 'JavaScript'], live: 'https://sohail995320.github.io/kygnus-pk/', code: 'https://github.com/sohail995320/kygnus-pk', outcome: 'Client product catalogue live on GitHub Pages', img: PIMG.kygnus },
 ]
 
@@ -116,7 +116,18 @@ function Magnetic({ children, className, href }) {
   return <a ref={ref} className={className + ' magnetic'} href={href} onMouseMove={move} onMouseLeave={() => ref.current.style.transform = ''}>{children}</a>
 }
 
-const TERM = ['$ sohail build --for your-business', '✓ website ......... live on Google', '✓ booking system .. tokens + WhatsApp', '✓ ledger/khata .... balances + reports', '✓ AI/ML ........... predictions ready', '→ digital solution shipped','✓ SEO ............. sitemap + schema + Search Console','✓ bilingual ....... Urdu / English / Arabic RTL','→ your idea, live for real customers']
+function ProjectMock({ p }) {
+  return (
+    <div className={`mock mock-${p.mock}`} role="img" aria-label={`${p.name} interface preview`}>
+      <div className="mock-bar"><span /><span /><span /><em>{p.name}</em></div>
+      {p.mock === 'health' && <div className="mock-body mock-health"><div className="mock-label">DIABETES RISK · HEART RISK</div><svg viewBox="0 0 260 64" aria-hidden="true"><path className="pulse-line" d="M2 36h42l10-18 16 34 13-24 8 8h38l10-20 16 36 13-24 8 8h82" /><circle cx="83" cy="28" r="5" /><circle cx="207" cy="28" r="5" /></svg><div className="mock-metrics"><span>Random Forest</span><strong>Risk score</strong><span>Streamlit</span></div></div>}
+      {p.mock === 'ledger' && <div className="mock-body mock-ledger"><div className="mock-label">CUSTOMER KHATA · BALANCE</div>{[['Ali Traders','Rs 48,500'],['City Suppliers','Rs 12,750'],['Walk-in sales','Rs 9,300']].map(([n,a]) => <div className="ledger-row" key={n}><span>{n}</span><strong>{a}</strong></div>)}<div className="ledger-total"><span>Statement ready</span><strong>Print / PDF</strong></div></div>}
+      {p.mock === 'school' && <div className="mock-body mock-school"><div className="mock-label">STUDENTS · ATTENDANCE TODAY</div>{[['Class 8-A','92%'],['Class 9-B','88%'],['Class 10-A','96%']].map(([n,a]) => <div className="school-row" key={n}><span>{n}</span><i><b style={{ width: a }} /></i><strong>{a}</strong></div>)}<div className="mock-metrics"><span>Admissions</span><span>Fees</span><span>Reports</span></div></div>}
+    </div>
+  )
+}
+
+const TERM = ['$ sohail build --for your-business', '✓ website + SEO ... live on Google', '✓ booking/ledger .. tokens + balances', '✓ AI/ML ........... predictions ready', '→ digital solution shipped']
 function Terminal() {
   const [lines, setLines] = useState(0)
   useEffect(() => {
@@ -148,7 +159,7 @@ export default function App() {
   useEffect(() => { // typing roles
     const word = ROLES[role]; let i = 0, del = false, t
     const step = () => {
-      if (!del) { i++; setTyped(word.slice(0, i)); if (i === word.length) { del = true; t = setTimeout(step, 1600); return } t = setTimeout(step, 65) }
+      if (!del) { i++; setTyped(word.slice(0, i)); if (i === word.length) { del = true; t = setTimeout(step, 2300); return } t = setTimeout(step, 58) }
       else { i--; setTyped(word.slice(0, i)); if (i === 0) { setRole((role + 1) % ROLES.length); return } t = setTimeout(step, 32) }
     }; t = setTimeout(step, 300); return () => clearTimeout(t)
   }, [role])
@@ -172,7 +183,7 @@ export default function App() {
       <div className="cursor-glow" ref={glowRef} aria-hidden="true" />
       <header className="nav">
         <a className="logo" href="#top">SK<span>.</span></a>
-        <nav>{[['Services', '#services'], ['Work', '#projects'], ['About', '#about'], ['Contact', '#contact']].map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>
+        <nav>{[['Services', '#services'], ['About', '#about'], ['Work', '#projects'], ['Toolbox', '#skills'], ['Contact', '#contact']].map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>
         <a className="nav-cta" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project</a>
       </header>
 
@@ -181,7 +192,7 @@ export default function App() {
           <div className="hero-text">
             <p className="badge reveal in"><span className="dot" /> Dir, Khyber Pakhtunkhwa · Pakistan</p>
             <h1>I provide <span className="grad"><Scramble text="digital solutions" /></span> for your idea or business</h1><p className="byline">— Sohail Khan, developer from Dir, Pakistan</p>
-            <p className="role">{typed}<span className="caret" /></p>
+            <p className="role" aria-label={ROLES[role]}><span aria-hidden="true">{typed}</span><span className="caret" aria-hidden="true" /></p>
             <p className="lead">Websites, web apps, AI/ML solutions and complete business systems — booking, ledger/khata, dashboards and Google presence. Built end-to-end, bilingual Urdu/English/Arabic, and proven live for clients in Pakistan and Saudi Arabia.</p>
             <div className="cta-row">
               <Magnetic className="btn primary" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project →</Magnetic><a className="btn ghost" href="#projects">See proof of work</a>
@@ -193,25 +204,24 @@ export default function App() {
               <div><strong><Counter to={5} /></strong><span>Live websites</span></div>
               <div><strong>2028</strong><span>Expected graduation</span></div>
             </div>
+            <Terminal />
           </div>
-          <div className="photo-wrap reveal in tilt-glare" onMouseMove={tilt} onMouseLeave={untilt}>
+          <figure className="photo-wrap reveal in tilt-glare" onMouseMove={tilt} onMouseLeave={untilt}>
             <div className="photo-ring" aria-hidden="true" />
-            <img src={photo} alt="Sohail Khan" width="800" height="987" />
-            <div className="photo-card"><strong>COMSATS Abbottabad</strong><span>BS Software Engineering · Entering 5th semester, 1 Feb 2027</span></div>
-          </div>
+            <div className="photo-frame"><img src={photo} alt="Sohail Khan" width="800" height="1000" /></div>
+            <figcaption className="photo-card"><strong>COMSATS Abbottabad</strong><span>BS Software Engineering · Entering 5th semester, 1 Feb 2027</span></figcaption>
+          </figure>
         </section>
         <div className="big-marquee" aria-hidden="true"><div className="big-track">{[0,1].map(k => <span key={k}>DIGITAL SOLUTIONS <b>✦</b> WEBSITES <b>✦</b> AI/ML <b>✦</b> BUSINESS SYSTEMS <b>✦</b> </span>)}</div></div>
-        <section className="section term-section"><Terminal /></section>
 
-        
         <section id="services" className="section reveal">
           <p className="kicker">What I can build for you</p><h2>Digital solutions,<br /><span className="grad">end to end.</span></h2>
-          <div className="bento">
-            <article className="card wide"><h3><I d={ICONS.globe} /> Websites that win customers</h3><p>Fast, modern, mobile-first business websites in English, Urdu or Arabic — with WhatsApp contact, Google SEO and Search Console setup so customers actually find you. Proof: Bilal Field Support (Saudi Arabia), Kygnus PK.</p></article>
+          <div className="services-grid">
+            <article className="card"><h3><I d={ICONS.globe} /> Websites that win customers</h3><p>Fast, modern, mobile-first business websites in English, Urdu or Arabic — with WhatsApp contact, Google SEO and Search Console setup so customers actually find you. Proof: Bilal Field Support (Saudi Arabia), Kygnus PK.</p></article>
             <article className="card"><h3><I d={ICONS.app} /> Web apps & dashboards</h3><p>Customer portals, admin panels and role-based dashboards for your team. Proof: Mustaqim Air Services, Sahulat clinic dashboard.</p></article>
             <article className="card"><h3><I d={ICONS.brain} /> AI/ML solutions</h3><p>Prediction and smart-data features for your product, from health-risk models to automation. Proof: HealthPredict AI.</p></article>
             <article className="card"><h3><I d={ICONS.ledger} /> Business systems</h3><p>Booking & appointments, ledger/khata, payments, reports and PDF/Excel exports — your whole business in one system. Proof: Smart Ledger, Mustaqim, Sahulat.</p></article>
-            <article className="card wide accent"><h3><I d={ICONS.search} /> SEO & Google presence</h3><p>Google titles, schema, sitemaps and Search Console — so when people search your service in your city, they find you first. <a className="inline-cta" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project →</a></p></article>
+            <article className="card service-seo"><h3><I d={ICONS.search} /> SEO & Google presence</h3><p>Google titles, schema, sitemaps and Search Console — so when people search your service in your city, they find you first. <a className="inline-cta" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project →</a></p></article>
           </div>
         </section>
 
@@ -231,7 +241,7 @@ export default function App() {
           <div className="projects">
             {PROJECTS.map((p, i) => (
               <article key={p.name} className={`project reveal tilt-glare ${p.featured ? 'featured' : ''}`} style={{ transitionDelay: `${(i % 3) * 90}ms` }} onMouseMove={tilt} onMouseLeave={untilt}>
-                <div className="part" style={{ '--hue': p.hue }} aria-hidden="true">{p.img ? <img src={p.img} alt="" loading="lazy" /> : (<div className="mock"><div className="mock-bar"><span /><span /><span /><em>{p.name}</em></div><div className="mock-body"><b /><i className="w80" /><i className="w60" /><div className="mock-row"><u /><u /><u /></div><i className="w70" /></div></div>)}</div>
+                <div className="part" style={{ '--hue': p.hue }} aria-hidden="true">{p.img ? <img src={p.img} alt="" loading="lazy" /> : (<ProjectMock p={p} />)}</div>
                 <p className="ptag">{p.tag}</p><h3>{p.name}</h3><p>{p.desc}</p>
                 <p className="outcome">{p.outcome}</p><div className="tech">{p.tech.map(t => <span key={t}>{t}</span>)}</div>
                 <div className="plinks">{p.live && <a href={p.live} target="_blank" rel="noreferrer">Live site ↗</a>}<a href={p.code} target="_blank" rel="noreferrer">Code ↗</a></div>
