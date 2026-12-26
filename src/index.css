@@ -449,3 +449,9 @@ section[id]{scroll-margin-top:92px}
 .plinks{flex-wrap:nowrap;gap:14px}
 .plinks a,.preview-link{white-space:nowrap;font-size:14.5px}
 .cover-hover-label{font-size:12px!important}
+
+/* ===== v15 hover label + slower auto-scroll ===== */
+.part .cover-hover-label{transform:translate(-50%,8px)!important;font-size:12px!important}
+.project:hover .part .cover-hover-label,button.cover:focus-visible .cover-hover-label{transform:translate(-50%,0)!important}
+@media(hover:none){.part .cover-hover-label{transform:translate(-50%,0)!important}}
+.cover.has-shot.inview .cover-shot{animation-duration:14s}
