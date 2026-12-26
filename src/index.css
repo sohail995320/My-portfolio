@@ -397,3 +397,11 @@ button.cover{border:0;cursor:pointer;font:inherit;width:100%;height:100%;transit
 @media(max-width:768px){.orb{filter:none;opacity:.25}.cursor-glow{display:none}.particles{opacity:.5}.card,.project{box-shadow:none}.big-track{animation-duration:34s}}
 .card,.project{will-change:auto}
 @media(hover:hover){.card:hover,.project:hover{will-change:transform}}
+
+/* ===== v11 animated front-page screenshot previews ===== */
+.part:has(.cover.has-shot){padding:0;background:#fff}
+.cover.has-shot{background:#fff}
+.cover-shot{position:absolute;top:0;left:0;width:100%;height:auto;max-width:none;max-height:none;object-fit:cover;object-position:top;display:block;border-radius:0;transition:transform 6s ease-in-out;will-change:transform}
+@media(hover:hover){.project:hover .cover-shot,button.cover:focus-visible .cover-shot{transform:translateY(calc(-100% + 190px))}}
+@media(hover:none){.cover.has-shot.inview .cover-shot{transform:translateY(calc(-100% + 175px));transition-duration:7s}}
+@media(prefers-reduced-motion:reduce){.cover-shot{transition:none}.project:hover .cover-shot,.cover.has-shot.inview .cover-shot{transform:none}}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import photo from './photo.js'
+import PREVIEWS from './previews.js'
 
 const ROLES = ['Websites that win customers', 'Web apps & dashboards', 'AI/ML solutions', 'Booking & ledger systems', 'SEO & Google presence']
 const SKILLS = ['Python', 'scikit-learn', 'pandas', 'Streamlit', 'React', 'TypeScript', 'JavaScript', 'Firebase', 'Supabase', 'Tailwind CSS', 'Git & GitHub', 'MySQL']
@@ -125,8 +126,19 @@ function Magnetic({ children, className, href }) {
 }
 
 function ProjectCover({ p, onPlay }) {
+  const shot = PREVIEWS[p.name]
+  const ref = useRef(null)
+  useEffect(() => {
+    if (!shot || !ref.current || reduced()) return
+    const el = ref.current
+    const io = new IntersectionObserver(([e]) => el.classList.toggle('inview', e.isIntersecting), { threshold: 0.55 })
+    io.observe(el); return () => io.disconnect()
+  }, [shot])
   return (
-    <button type="button" className="cover" onClick={() => onPlay(p)} aria-label={`Play live preview of ${p.name}`}>
+    <button ref={ref} type="button" className={'cover' + (shot ? ' has-shot' : '')} onClick={() => onPlay(p)} aria-label={`Play live preview of ${p.name}`}>
+      {shot ? (
+        <img className="cover-shot" src={shot} alt={`${p.name} website front page`} loading="lazy" decoding="async" />
+      ) : (<>
       <span className="cover-orb a" aria-hidden="true" /><span className="cover-orb b" aria-hidden="true" />
       <span className="cover-ring" aria-hidden="true" />
       <span className="cover-inner">
@@ -134,6 +146,7 @@ function ProjectCover({ p, onPlay }) {
         <strong className="cover-name">{p.name}</strong>
         <span className="cover-cat">{p.cat}</span>
       </span>
+      </>)}
       <span className="cover-overlay" aria-hidden="true">
         <span className="cover-play"><span className="play-tri" /></span>
         <span className="cover-play-label">{p.live ? 'Live preview' : 'Animated demo'}</span>
