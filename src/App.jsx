@@ -5,17 +5,17 @@ import PREVIEWS from './previews.js'
 const ROLES = ['Websites that win customers', 'Web apps & dashboards', 'AI/ML solutions', 'Booking & ledger systems', 'SEO & Google presence']
 const TOOLBOX = [
   ['Languages', ['Python', 'JavaScript', 'TypeScript', 'HTML', 'CSS']],
-  ['Frontend', ['React', 'Tailwind CSS', 'Streamlit']],
+  ['Frontend', ['React', 'Tailwind CSS', 'Vite', 'Streamlit']],
   ['Backend & Data', ['Node.js', 'Firebase', 'Supabase', 'PostgreSQL', 'MySQL', 'scikit-learn', 'pandas']],
-  ['Tools', ['Git & GitHub']],
+  ['Tools', ['Git & GitHub', 'GitHub Actions', 'Docker']],
 ]
 const PROJECTS = [
-  { name: 'HealthPredict AI', icon: 'pulse', cat: 'AI / ML · Healthcare', tag: 'ML · Healthcare · Group project (team of 3)', hue: 160, desc: 'Diabetes and heart-disease prediction with Random Forest pipelines, trained in notebooks and served through a Streamlit app.', tech: ['Python', 'scikit-learn', 'Streamlit'], live: null, code: 'https://github.com/sohail995320/healthpredict-ai', featured: true, outcome: 'Two disease-risk models, notebook to live app' },
+  { name: 'HealthPredict AI', icon: 'pulse', cat: 'AI / ML · Healthcare', tag: 'ML · Healthcare · Group project (team of 3)', hue: 160, desc: 'Diabetes and heart-disease prediction with Random Forest pipelines, trained in notebooks and now running live in your browser — move the sliders, risk updates instantly.', tech: ['Python', 'scikit-learn', 'Random Forest'], live: 'https://sohail995320.github.io/healthpredict-ai/', code: 'https://github.com/sohail995320/healthpredict-ai', featured: true, outcome: 'Two disease-risk models, live in the browser' },
   { name: 'Sahulat سہولت', icon: 'calendar', cat: 'Health Platform · Dir', tag: 'Health Platform · Dir, Pakistan', hue: 190, desc: '“Har sahulat, ek jagah” — bilingual Urdu/English doctor discovery and appointment booking with clinic dashboards, tokens and WhatsApp.', tech: ['React', 'Firebase', 'Firestore'], live: 'https://sohail995320.github.io/sahulat/', code: 'https://github.com/sohail995320/sahulat', featured: true, outcome: 'Patients book in Urdu, clinics manage tokens live' },
   { name: 'Mustaqim Air Services', icon: 'plane', cat: 'Travel Platform · Timergara', tag: 'Travel Platform · Timergara', hue: 210, desc: 'Bilingual travel-agency platform: bookings, customer portal, payments, ledger, reports and PDF/Excel exports.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://mustaqim-air-services.web.app/', code: 'https://github.com/sohail995320/mustaqim-air-services', outcome: 'Indexed on Google, bookings to ledger in one system' },
   { name: 'Smart Ledger', icon: 'ledger', cat: 'SaaS · Bilingual Khata', tag: 'SaaS · Bilingual Khata', hue: 150, desc: 'English/Urdu ledger SaaS for small businesses — customers, suppliers, balances, reversals and printable statements with row-level security.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://still-feather-a923.sohailkhan995320.workers.dev/', code: 'https://github.com/sohail995320/smart-ledger', outcome: 'Khata, balances and statements without paper registers' },
   { name: 'Bilal Field Support', icon: 'shield', cat: 'Client Website · Saudi Arabia', tag: 'Client Website · Saudi Arabia', hue: 35, desc: 'English/Arabic RTL business website for a Saudi field-support company — 8 services, request form and WhatsApp contact.', tech: ['React', 'TypeScript', 'Firebase'], live: 'https://bilal-field-support.web.app/', code: 'https://github.com/sohail995320/bilal-field-support', outcome: 'Saudi client live on Google with Arabic RTL site' },
-  { name: 'School Management System', icon: 'school', cat: 'Full-Stack System', tag: 'Full-Stack Practice Project', hue: 260, desc: 'School administration system with tested workflows, built solo as a full-stack practice project.', tech: ['Node.js', 'PostgreSQL'], live: null, code: 'https://github.com/sohail995320/school-management', outcome: '36/36 workflow tests passing' },
+  { name: 'School Management System', icon: 'school', cat: 'Full-Stack System', tag: 'Full-Stack Practice Project', hue: 260, desc: 'School administration system with tested workflows, built solo as a full-stack practice project — try the interactive demo.', tech: ['Node.js', 'PostgreSQL', 'React'], live: 'https://sohail995320.github.io/school-management/', code: 'https://github.com/sohail995320/school-management', outcome: '36/36 workflow tests passing' },
   { name: 'Kygnus PK', icon: 'droplet', cat: 'Client Website · Engine Oils', tag: 'Client Website · Engine Oils', hue: 20, desc: 'Product website for an engine-oil brand with catalogue pages and contact flow.', tech: ['HTML', 'CSS', 'JavaScript'], live: 'https://sohail995320.github.io/kygnus-pk/', code: 'https://github.com/sohail995320/kygnus-pk', outcome: 'Client product catalogue live on GitHub Pages' },
 ]
 
@@ -264,7 +264,7 @@ export default function App() {
       <main id="top">
         <section className="hero">
           <div className="hero-text">
-            <p className="badge reveal in"><span className="dot" /> Dir, Khyber Pakhtunkhwa · Pakistan</p>
+            <p className="badge reveal in"><span className="dot" /> Available for new projects · Dir, Pakistan</p>
             <h1>I provide <span className="grad">digital solutions</span> for your idea or business</h1><p className="byline">— Sohail Khan</p>
             <p className="role" aria-label={ROLES[role]}><span aria-hidden="true">{typed}</span><span className="caret" aria-hidden="true" /></p>
             <p className="lead">Websites, web apps, AI/ML solutions and complete business systems — booking, ledger/khata, dashboards and Google presence. Built end-to-end, bilingual Urdu/English/Arabic, and proven live for clients in Pakistan and Saudi Arabia.</p>
@@ -275,7 +275,7 @@ export default function App() {
             <div className="stats">
               <div><strong><Counter to={3.68} decimals={2} /></strong><span>CGPA</span></div>
               <div><strong><Counter to={7} suffix="+" /></strong><span>Projects shipped</span></div>
-              <div><strong><Counter to={5} /></strong><span>Live websites</span></div>
+              <div><strong><Counter to={7} /></strong><span>Live websites</span></div>
               <div><strong>2028</strong><span>Expected graduation</span></div>
             </div>
           </div>
@@ -321,12 +321,13 @@ export default function App() {
                 <div className="plinks"><button type="button" className="preview-link" onClick={() => setPreview(p)}>{p.live ? 'Live preview ↗' : 'Animated demo ↗'}</button>{p.live && <a href={p.live} target="_blank" rel="noreferrer">Live site ↗</a>}<a href={p.code} target="_blank" rel="noreferrer">Code ↗</a></div>
               </article>
             ))}
-            <a className="project cta-card reveal tilt-glare" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project" onMouseMove={tilt} onMouseLeave={untilt}>
+            <article className="project cta-card reveal tilt-glare" onMouseMove={tilt} onMouseLeave={untilt}>
               <span className="cta-plus" aria-hidden="true">+</span>
               <h3>Your idea here</h3>
               <p>Website, app, AI solution or complete business system — let's build it together.</p>
-              <span className="cta-go">Start your project →</span>
-            </a>
+              <ol className="cta-steps"><li><b>1</b> Tell me your idea</li><li><b>2</b> I build &amp; show you live</li><li><b>3</b> We launch it together</li></ol>
+              <a className="cta-go" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project →</a>
+            </article>
           </div>
         </section>
 
@@ -335,6 +336,28 @@ export default function App() {
           <div className="toolbox-grid">{TOOLBOX.map(([group, items]) => (
             <div key={group} className="toolbox-group"><h3>{group}</h3><div className="skill-grid">{items.map(s => <span key={s} className="skill">{s}</span>)}</div></div>
           ))}</div>
+        </section>
+
+        <section id="process" className="section reveal">
+          <p className="kicker">How we work</p><h2>Simple process,<br /><span className="grad">no confusion.</span></h2>
+          <div className="process-grid">
+            {[['1 · Understand','We talk about your idea, your customers and what success looks like — in Urdu or English.'],
+              ['2 · Build','I design and build it step by step, and you see real progress on a live link, not promises.'],
+              ['3 · Launch','We deploy it, connect your domain/WhatsApp, and set up Google so customers find you.'],
+              ['4 · Support','After launch I stay available for fixes, small changes and guidance as you grow.']].map(([t,d])=>(
+              <article key={t} className="card process-card"><h3>{t}</h3><p>{d}</p></article>))}
+          </div>
+        </section>
+
+        <section id="faq" className="section reveal">
+          <p className="kicker">Questions</p><h2>Before you ask</h2>
+          <div className="faq-list">
+            {[['How long does a website take?','A business website is usually ready in days, not months. Bigger systems (booking, ledger, dashboards) take longer — I give you a clear timeline before we start, and you watch progress on a live link.'],
+              ['Which languages can my site use?','English, Urdu and Arabic — including full right-to-left layout. My live work includes Urdu/English platforms for Pakistan and an Arabic RTL site for a Saudi client.'],
+              ['Will customers find me on Google?','Yes — SEO is built in: proper titles, schema, sitemap and Google Search Console setup, like I did for Mustaqim Air Services and Bilal Field Support.'],
+              ['What support do I get after launch?','I stay available for fixes and small changes, and I explain everything in simple language. You own your website, data and accounts.']].map(([q,a])=>(
+              <details key={q} className="faq-item"><summary>{q}</summary><p>{a}</p></details>))}
+          </div>
         </section>
 
         <section id="contact" className="section contact reveal">
