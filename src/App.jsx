@@ -3,7 +3,12 @@ import photo from './photo.js'
 import PREVIEWS from './previews.js'
 
 const ROLES = ['Websites that win customers', 'Web apps & dashboards', 'AI/ML solutions', 'Booking & ledger systems', 'SEO & Google presence']
-const SKILLS = ['Python', 'scikit-learn', 'pandas', 'Streamlit', 'React', 'TypeScript', 'JavaScript', 'Firebase', 'Supabase', 'Tailwind CSS', 'Git & GitHub', 'MySQL']
+const TOOLBOX = [
+  ['Languages', ['Python', 'JavaScript', 'TypeScript', 'HTML', 'CSS']],
+  ['Frontend', ['React', 'Tailwind CSS', 'Streamlit']],
+  ['Backend & Data', ['Node.js', 'Firebase', 'Supabase', 'PostgreSQL', 'MySQL', 'scikit-learn', 'pandas']],
+  ['Tools', ['Git & GitHub']],
+]
 const PROJECTS = [
   { name: 'HealthPredict AI', icon: 'pulse', cat: 'AI / ML · Healthcare', tag: 'ML · Healthcare · Group project (team of 3)', hue: 160, desc: 'Diabetes and heart-disease prediction with Random Forest pipelines, trained in notebooks and served through a Streamlit app.', tech: ['Python', 'scikit-learn', 'Streamlit'], live: null, code: 'https://github.com/sohail995320/healthpredict-ai', featured: true, outcome: 'Two disease-risk models, notebook to live app' },
   { name: 'Sahulat سہولت', icon: 'calendar', cat: 'Health Platform · Dir', tag: 'Health Platform · Dir, Pakistan', hue: 190, desc: '“Har sahulat, ek jagah” — bilingual Urdu/English doctor discovery and appointment booking with clinic dashboards, tokens and WhatsApp.', tech: ['React', 'Firebase', 'Firestore'], live: 'https://sohail995320.github.io/sahulat/', code: 'https://github.com/sohail995320/sahulat', featured: true, outcome: 'Patients book in Urdu, clinics manage tokens live' },
@@ -22,17 +27,7 @@ function useReveal() {
   }, [])
 }
 function Counter({ to, decimals = 0, suffix = '' }) {
-  const ref = useRef(null); const [v, setV] = useState(to)
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return; io.disconnect()
-      const t0 = performance.now()
-      const tick = t => { const p = Math.min(1, (t - t0) / 1400); setV(to * (0.55 + 0.45 * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(tick) }
-      requestAnimationFrame(tick)
-    }, { threshold: 0.4 })
-    if (ref.current) io.observe(ref.current); return () => io.disconnect()
-  }, [to])
-  return <span ref={ref}>{v.toFixed(decimals)}{suffix}</span>
+  return <span>{to.toFixed(decimals)}{suffix}</span>
 }
 
 
@@ -100,21 +95,6 @@ function Particles() {
   return <canvas ref={ref} className="particles" aria-hidden="true" />
 }
 
-function Scramble({ text }) {
-  const [out, setOut] = useState(text)
-  const run = () => {
-    if (reduced()) return
-    const chars = '!<>-_\\/[]{}—=+*^?#01'; let frame = 0
-    const id = setInterval(() => {
-      frame++
-      setOut(text.split('').map((c, i) => c === ' ' ? ' ' : (frame > i + 2 ? c : chars[Math.floor(Math.random() * chars.length)])).join(''))
-      if (frame > text.length + 4) { clearInterval(id); setOut(text) }
-    }, 34)
-  }
-  useEffect(() => { const t = setTimeout(run, 500); return () => clearTimeout(t) }, [])
-  return <span onMouseEnter={run}>{out}</span>
-}
-
 function Magnetic({ children, className, href }) {
   const ref = useRef(null)
   const move = e => {
@@ -135,9 +115,9 @@ function ProjectCover({ p, onPlay }) {
     io.observe(el); return () => io.disconnect()
   }, [shot])
   return (
-    <button ref={ref} type="button" className={'cover' + (shot ? ' has-shot' : '')} onClick={() => onPlay(p)} aria-label={`Play live preview of ${p.name}`}>
+    <button ref={ref} type="button" className={'cover' + (shot ? ' has-shot' : '')} onClick={() => onPlay(p)} aria-label={`Open live preview of ${p.name}`}>
       {shot ? (
-        <img className="cover-shot" src={shot} alt={`${p.name} website front page`} loading="lazy" decoding="async" />
+        <><img className="cover-shot" src={shot} alt={`${p.name} website front page`} loading="lazy" decoding="async" /><span className="cover-hover-label" aria-hidden="true">Open live preview ↗</span></>
       ) : (<>
       <span className="cover-orb a" aria-hidden="true" /><span className="cover-orb b" aria-hidden="true" />
       <span className="cover-ring" aria-hidden="true" />
@@ -253,8 +233,8 @@ export default function App() {
   useEffect(() => { // typing roles
     const word = ROLES[role]; let i = 0, del = false, t
     const step = () => {
-      if (!del) { i++; setTyped(word.slice(0, i)); if (i === word.length) { del = true; t = setTimeout(step, 2300); return } t = setTimeout(step, 58) }
-      else { i--; setTyped(word.slice(0, i)); if (i === 0) { setRole((role + 1) % ROLES.length); return } t = setTimeout(step, 32) }
+      if (!del) { i++; setTyped(word.slice(0, i)); if (i === word.length) { del = true; t = setTimeout(step, 3400); return } t = setTimeout(step, 92) }
+      else { i--; setTyped(word.slice(0, i)); if (i === 0) { setRole((role + 1) % ROLES.length); return } t = setTimeout(step, 52) }
     }; t = setTimeout(step, 300); return () => clearTimeout(t)
   }, [role])
   useEffect(() => { // cursor glow desktop
@@ -285,7 +265,7 @@ export default function App() {
         <section className="hero">
           <div className="hero-text">
             <p className="badge reveal in"><span className="dot" /> Dir, Khyber Pakhtunkhwa · Pakistan</p>
-            <h1>I provide <span className="grad"><Scramble text="digital solutions" /></span> for your idea or business</h1><p className="byline">— Sohail Khan</p>
+            <h1>I provide <span className="grad">digital solutions</span> for your idea or business</h1><p className="byline">— Sohail Khan</p>
             <p className="role" aria-label={ROLES[role]}><span aria-hidden="true">{typed}</span><span className="caret" aria-hidden="true" /></p>
             <p className="lead">Websites, web apps, AI/ML solutions and complete business systems — booking, ledger/khata, dashboards and Google presence. Built end-to-end, bilingual Urdu/English/Arabic, and proven live for clients in Pakistan and Saudi Arabia.</p>
             <div className="cta-row">
@@ -352,7 +332,9 @@ export default function App() {
 
         <section id="skills" className="section reveal">
           <p className="kicker">Toolbox</p><h2>Toolbox</h2>
-          <div className="skill-grid">{SKILLS.map(s => <span key={s} className="skill">{s}</span>)}</div>
+          <div className="toolbox-grid">{TOOLBOX.map(([group, items]) => (
+            <div key={group} className="toolbox-group"><h3>{group}</h3><div className="skill-grid">{items.map(s => <span key={s} className="skill">{s}</span>)}</div></div>
+          ))}</div>
         </section>
 
         <section id="contact" className="section contact reveal">
