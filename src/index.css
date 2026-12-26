@@ -469,3 +469,6 @@ section[id]{scroll-margin-top:92px}
 .ptag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .part .cover-cat{white-space:nowrap}
 .projects{align-items:stretch}.project{height:100%}
+
+/* v17 polish: contact availability badge centered */
+.contact .badge{justify-content:center;margin-bottom:28px}

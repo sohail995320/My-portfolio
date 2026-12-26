@@ -274,7 +274,7 @@ export default function App() {
             </div>
             <div className="stats">
               <div><strong><Counter to={3.68} decimals={2} /></strong><span>CGPA</span></div>
-              <div><strong><Counter to={7} suffix="+" /></strong><span>Projects shipped</span></div>
+              <div><strong><Counter to={3} /></strong><span>Languages · Urdu / English / Arabic RTL</span></div>
               <div><strong><Counter to={7} /></strong><span>Live websites</span></div>
               <div><strong>2028</strong><span>Expected graduation</span></div>
             </div>
@@ -363,6 +363,7 @@ export default function App() {
         <section id="contact" className="section contact reveal">
           <p className="kicker">Start your project</p><h2>Have an idea?<br /><span className="grad">Let's build it.</span></h2>
           <p>Tell me about your idea or business — website, app, AI solution or complete system. I reply personally. Research internships and collaboration welcome too.</p>
+          <p className="badge"><span className="dot" /> Now booking new projects</p>
           <div className="cta-row center">
             <Magnetic className="btn primary" href="mailto:sohailkhan995320@gmail.com">sohailkhan995320@gmail.com</Magnetic>
             <a className="btn ghost" href="https://github.com/sohail995320" target="_blank" rel="noreferrer">github.com/sohail995320 ↗</a>
