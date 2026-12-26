@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import photo from './photo.js'
 import PREVIEWS from './previews.js'
 
+const WA_LINK = 'https://wa.me/923209351474?text=Assalamualaikum%20Sohail%2C%20I%20want%20to%20start%20a%20project'
+const EMAIL_LINK = 'mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project'
 const ROLES = ['Websites that win customers', 'Web apps & dashboards', 'AI/ML solutions', 'Booking & ledger systems', 'SEO & Google presence']
 const TOOLBOX = [
   ['Languages', ['Python', 'JavaScript', 'TypeScript', 'HTML', 'CSS']],
@@ -95,17 +97,17 @@ function Particles() {
   return <canvas ref={ref} className="particles" aria-hidden="true" />
 }
 
-function Magnetic({ children, className, href }) {
+function Magnetic({ children, className, href, target }) {
   const ref = useRef(null)
   const move = e => {
     if (!matchMedia('(pointer:fine)').matches || reduced()) return
     const r = ref.current.getBoundingClientRect()
     ref.current.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .32}px)`
   }
-  return <a ref={ref} className={className + ' magnetic'} href={href} onMouseMove={move} onMouseLeave={() => ref.current.style.transform = ''}>{children}</a>
+  return <a ref={ref} className={className + ' magnetic'} href={href} target={target} rel={target ? 'noreferrer' : undefined} onMouseMove={move} onMouseLeave={() => ref.current.style.transform = ''}>{children}</a>
 }
 
-function ProjectCover({ p, onPlay }) {
+function ProjectCover({ p, onPlay, index = 0 }) {
   const shot = PREVIEWS[p.name]
   const ref = useRef(null)
   useEffect(() => {
@@ -115,7 +117,7 @@ function ProjectCover({ p, onPlay }) {
     io.observe(el); return () => io.disconnect()
   }, [shot])
   return (
-    <button ref={ref} type="button" className={'cover' + (shot ? ' has-shot' : '')} onClick={() => onPlay(p)} aria-label={`Open live preview of ${p.name}`}>
+    <button ref={ref} type="button" className={'cover' + (shot ? ' has-shot' : '')} style={{ '--shot-delay': `${index * 1.4}s` }} onClick={() => onPlay(p)} aria-label={`Open live preview of ${p.name}`}>
       {shot ? (
         <><img className="cover-shot" src={shot} alt={`${p.name} website front page`} loading="lazy" decoding="async" /><span className="cover-hover-label" aria-hidden="true">Open live preview ↗</span></>
       ) : (<>
@@ -258,7 +260,7 @@ export default function App() {
       <header className="nav">
         <a className="logo" href="#top">SK<span>.</span></a>
         <nav>{[['Services', '#services'], ['About', '#about'], ['Work', '#projects'], ['Toolbox', '#skills'], ['Contact', '#contact']].map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>
-        <a className="nav-cta" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project</a>
+        <a className="nav-cta" href={WA_LINK} target="_blank" rel="noreferrer">Start your project</a>
       </header>
 
       <main id="top">
@@ -269,8 +271,8 @@ export default function App() {
             <p className="role" aria-label={ROLES[role]}><span aria-hidden="true">{typed}</span><span className="caret" aria-hidden="true" /></p>
             <p className="lead">Websites, web apps, AI/ML solutions and complete business systems — booking, ledger/khata, dashboards and Google presence. Built end-to-end, bilingual Urdu/English/Arabic, and proven live for clients in Pakistan and Saudi Arabia.</p>
             <div className="cta-row">
-              <Magnetic className="btn primary" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project →</Magnetic><a className="btn ghost" href="#projects">See proof of work</a>
-              <a className="btn ghost" href="https://wa.me/923209351474?text=Assalamualaikum%20Sohail%2C%20I%20have%20a%20project%20idea" target="_blank" rel="noreferrer">WhatsApp me</a>
+              <Magnetic className="btn primary" href={WA_LINK} target="_blank">Start your project →</Magnetic><a className="btn ghost" href="#projects">See proof of work</a>
+              <a className="btn ghost" href={EMAIL_LINK}>Email me</a>
               <a className="btn ghost" href="https://github.com/sohail995320" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
             <div className="stats">
@@ -295,7 +297,7 @@ export default function App() {
             <article className="card"><h3><I d={ICONS.app} /> Web apps & dashboards</h3><p>Customer portals, admin panels and role-based dashboards for your team. Proof: Mustaqim Air Services, Sahulat clinic dashboard.</p></article>
             <article className="card"><h3><I d={ICONS.brain} /> AI/ML solutions</h3><p>Prediction and smart-data features for your product, from health-risk models to automation. Proof: HealthPredict AI.</p></article>
             <article className="card"><h3><I d={ICONS.ledger} /> Business systems</h3><p>Booking & appointments, ledger/khata, payments, reports and PDF/Excel exports — your whole business in one system. Proof: Smart Ledger, Mustaqim, Sahulat.</p></article>
-            <article className="card service-seo"><h3><I d={ICONS.search} /> SEO & Google presence</h3><p>Google titles, schema, sitemaps and Search Console — so when people search your service in your city, they find you first. <a className="inline-cta" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project →</a></p></article>
+            <article className="card service-seo"><h3><I d={ICONS.search} /> SEO & Google presence</h3><p>Google titles, schema, sitemaps and Search Console — so when people search your service in your city, they find you first. <a className="inline-cta" href={WA_LINK} target="_blank" rel="noreferrer">Start your project →</a></p></article>
           </div>
         </section>
 
@@ -316,7 +318,7 @@ export default function App() {
           <div className="projects">
             {PROJECTS.map((p, i) => (
               <article key={p.name} className={`project reveal tilt-glare ${p.featured ? 'featured' : ''}`} style={{ transitionDelay: `${(i % 3) * 90}ms` }} onMouseMove={tilt} onMouseLeave={untilt}>
-                <div className="part" style={{ '--hue': p.hue }}><ProjectCover p={p} onPlay={setPreview} /></div>
+                <div className="part" style={{ '--hue': p.hue }}><ProjectCover p={p} onPlay={setPreview} index={i} /></div>
                 <p className="ptag">{p.tag}</p><h3>{p.name}</h3><p>{p.desc}</p>
                 <p className="outcome">{p.outcome}</p><div className="tech">{p.tech.map(t => <span key={t}>{t}</span>)}</div>
                 <div className="plinks"><button type="button" className="preview-link" onClick={() => setPreview(p)}>{p.live ? 'Live preview ↗' : 'Animated demo ↗'}</button>{p.live && <a href={p.live} target="_blank" rel="noreferrer">Live site ↗</a>}<a href={p.code} target="_blank" rel="noreferrer">Code ↗</a></div>
@@ -327,7 +329,7 @@ export default function App() {
               <h3>Your idea here</h3>
               <p>Website, app, AI solution or complete business system — let's build it together.</p>
               <ol className="cta-steps"><li><b>1</b> Tell me your idea</li><li><b>2</b> I build &amp; show you live</li><li><b>3</b> We launch it together</li></ol>
-              <a className="cta-go" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project →</a>
+              <a className="cta-go" href={WA_LINK} target="_blank" rel="noreferrer">Start your project →</a>
             </article>
           </div>
         </section>
@@ -354,6 +356,8 @@ export default function App() {
           <p className="kicker">Questions</p><h2>Before you ask</h2>
           <div className="faq-list">
             {[['How long does a website take?','A business website is usually ready in days, not months. Bigger systems (booking, ledger, dashboards) take longer — I give you a clear timeline before we start, and you watch progress on a live link.'],
+              ['How much will my project cost, and how do I pay?','Every project is different, so I do not quote a fixed price before understanding your needs. First we discuss your idea and scope, then I give you a clear quote before any work starts — no hidden surprises. The payment schedule is also agreed upfront, in stages for bigger projects.'],
+              ['What do you need from me, and can I ask for changes?','Just your idea to begin. If you have a logo, photos, services list or text, share them; if not, I help you structure everything. You review progress on a live link and can request reasonable revisions during the build — bigger scope changes are discussed clearly before any extra work.'],
               ['Which languages can my site use?','English, Urdu and Arabic — including full right-to-left layout. My live work includes Urdu/English platforms for Pakistan and an Arabic RTL site for a Saudi client.'],
               ['Will customers find me on Google?','Yes — SEO is built in: proper titles, schema, sitemap and Google Search Console setup, like I did for Mustaqim Air Services and Bilal Field Support.'],
               ['What support do I get after launch?','I stay available for fixes and small changes, and I explain everything in simple language. You own your website, data and accounts.']].map(([q,a])=>(
@@ -366,12 +370,16 @@ export default function App() {
           <p>Tell me about your idea or business — website, app, AI solution or complete system. I reply personally. Research internships and collaboration welcome too.</p>
           <p className="badge"><span className="dot" /> Now booking new projects</p>
           <div className="cta-row center">
-            <Magnetic className="btn primary" href="mailto:sohailkhan995320@gmail.com">sohailkhan995320@gmail.com</Magnetic>
-            <a className="btn ghost" href="https://wa.me/923209351474?text=Assalamualaikum%20Sohail%2C%20I%20have%20a%20project%20idea" target="_blank" rel="noreferrer">WhatsApp · +92 320 9351474</a>
+            <Magnetic className="btn primary" href={WA_LINK} target="_blank">Start your project on WhatsApp →</Magnetic>
+            <a className="btn ghost" href={EMAIL_LINK}>sohailkhan995320@gmail.com</a>
             <a className="btn ghost" href="https://github.com/sohail995320" target="_blank" rel="noreferrer">github.com/sohail995320 ↗</a>
           </div>
         </section>
       </main>
+      <a className="wa-float" href={WA_LINK} target="_blank" rel="noreferrer" aria-label="Chat with Sohail on WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+        <span>WhatsApp</span>
+      </a>
       <footer><span>SK<span className="grad">.</span></span><p>© 2026 Sohail Khan · Dir, Pakistan · Built with React</p><a href="#top">Back to top ↑</a></footer>
       {preview && <PreviewModal p={preview} onClose={() => setPreview(null)} />}
     </div>

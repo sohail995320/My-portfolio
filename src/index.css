@@ -472,3 +472,14 @@ section[id]{scroll-margin-top:92px}
 
 /* v17 polish: contact availability badge centered */
 .contact .badge{justify-content:center;margin-bottom:28px}
+
+/* ===== v18 WhatsApp conversion + staggered preview scroll ===== */
+.cover.has-shot.inview .cover-shot{animation-delay:var(--shot-delay,0s);animation-fill-mode:backwards}
+.project:hover .cover.has-shot.inview .cover-shot,
+.cover.has-shot:focus-visible .cover-shot{animation-play-state:paused}
+.wa-float{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:110;display:inline-flex;align-items:center;gap:9px;padding:12px 18px 12px 14px;border-radius:999px;background:#128c4a;color:#fff;font-weight:800;font-size:15px;line-height:1;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.18) inset;transition:transform .25s ease,background .25s ease}
+.wa-float svg{width:24px;height:24px;fill:currentColor;flex:none}
+.wa-float:hover{background:#17a657;transform:translateY(-3px)}
+.wa-float:focus-visible{outline:3px solid #6ee7b7;outline-offset:3px}
+@media(max-width:560px){.wa-float{padding:13px}.wa-float span{display:none}.wa-float svg{width:27px;height:27px}}
+@media(prefers-reduced-motion:reduce){.wa-float{transition:none}.wa-float:hover{transform:none}}
