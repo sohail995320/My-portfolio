@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import photo from './photo.js'
+import PIMG from './projectImages.js'
 
 const ROLES = ['Websites that win customers', 'Web apps & dashboards', 'AI/ML solutions', 'Booking & ledger systems', 'SEO & Google presence']
 const SKILLS = ['Python', 'scikit-learn', 'pandas', 'Streamlit', 'React', 'TypeScript', 'JavaScript', 'Firebase', 'Supabase', 'Tailwind CSS', 'Git & GitHub', 'MySQL']
 const PROJECTS = [
-  { name: 'HealthPredict AI', tag: 'ML · Healthcare · Group project (team of 3)', hue: 160, desc: 'Diabetes and heart-disease prediction with Random Forest pipelines, trained in notebooks and served through a Streamlit app.', tech: ['Python', 'scikit-learn', 'Streamlit'], live: null, code: 'https://github.com/sohail995320/healthpredict-ai', featured: true },
-  { name: 'Sahulat سہولت', tag: 'Health Platform · Dir, Pakistan', hue: 190, desc: '“Har sahulat, ek jagah” — bilingual Urdu/English doctor discovery and appointment booking with clinic dashboards, tokens and WhatsApp.', tech: ['React', 'Firebase', 'Firestore'], live: 'https://sohail995320.github.io/sahulat/', code: 'https://github.com/sohail995320/sahulat', featured: true },
-  { name: 'Mustaqim Air Services', tag: 'Travel Platform · Timergara', hue: 210, desc: 'Bilingual travel-agency platform: bookings, customer portal, payments, ledger, reports and PDF/Excel exports.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://mustaqim-air-services.web.app/', code: 'https://github.com/sohail995320/mustaqim-air-services' },
-  { name: 'Smart Ledger', tag: 'SaaS · Bilingual Khata', hue: 150, desc: 'English/Urdu ledger SaaS for small businesses — customers, suppliers, balances, reversals and printable statements with row-level security.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://still-feather-a923.sohailkhan995320.workers.dev/', code: 'https://github.com/sohail995320/smart-ledger' },
-  { name: 'Bilal Field Support', tag: 'Client Website · Saudi Arabia', hue: 35, desc: 'English/Arabic RTL business website for a Saudi field-support company — 8 services, request form and WhatsApp contact.', tech: ['React', 'TypeScript', 'Firebase'], live: 'https://bilal-field-support.web.app/', code: 'https://github.com/sohail995320/bilal-field-support' },
-  { name: 'School Management System', tag: 'Full-Stack Practice Project', hue: 260, desc: 'School administration system with tested workflows, built solo as a full-stack practice project.', tech: ['Node.js', 'PostgreSQL'], live: null, code: 'https://github.com/sohail995320/school-management' },
-  { name: 'Kygnus PK', tag: 'Client Website · Engine Oils', hue: 20, desc: 'Product website for an engine-oil brand with catalogue pages and contact flow.', tech: ['HTML', 'CSS', 'JavaScript'], live: 'https://sohail995320.github.io/kygnus-pk/', code: 'https://github.com/sohail995320/kygnus-pk' },
+  { name: 'HealthPredict AI', tag: 'ML · Healthcare · Group project (team of 3)', hue: 160, desc: 'Diabetes and heart-disease prediction with Random Forest pipelines, trained in notebooks and served through a Streamlit app.', tech: ['Python', 'scikit-learn', 'Streamlit'], live: null, code: 'https://github.com/sohail995320/healthpredict-ai', featured: true, outcome: 'Two disease-risk models, notebook to live app' },
+  { name: 'Sahulat سہولت', tag: 'Health Platform · Dir, Pakistan', hue: 190, desc: '“Har sahulat, ek jagah” — bilingual Urdu/English doctor discovery and appointment booking with clinic dashboards, tokens and WhatsApp.', tech: ['React', 'Firebase', 'Firestore'], live: 'https://sohail995320.github.io/sahulat/', code: 'https://github.com/sohail995320/sahulat', featured: true, outcome: 'Patients book in Urdu, clinics manage tokens live', img: PIMG.sahulat },
+  { name: 'Mustaqim Air Services', tag: 'Travel Platform · Timergara', hue: 210, desc: 'Bilingual travel-agency platform: bookings, customer portal, payments, ledger, reports and PDF/Excel exports.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://mustaqim-air-services.web.app/', code: 'https://github.com/sohail995320/mustaqim-air-services', outcome: 'Indexed on Google, bookings to ledger in one system', img: PIMG.mustaqim },
+  { name: 'Smart Ledger', tag: 'SaaS · Bilingual Khata', hue: 150, desc: 'English/Urdu ledger SaaS for small businesses — customers, suppliers, balances, reversals and printable statements with row-level security.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://still-feather-a923.sohailkhan995320.workers.dev/', code: 'https://github.com/sohail995320/smart-ledger', outcome: 'Khata, balances and statements without paper registers' },
+  { name: 'Bilal Field Support', tag: 'Client Website · Saudi Arabia', hue: 35, desc: 'English/Arabic RTL business website for a Saudi field-support company — 8 services, request form and WhatsApp contact.', tech: ['React', 'TypeScript', 'Firebase'], live: 'https://bilal-field-support.web.app/', code: 'https://github.com/sohail995320/bilal-field-support', outcome: 'Saudi client live on Google with Arabic RTL site', img: PIMG.bilal },
+  { name: 'School Management System', tag: 'Full-Stack Practice Project', hue: 260, desc: 'School administration system with tested workflows, built solo as a full-stack practice project.', tech: ['Node.js', 'PostgreSQL'], live: null, code: 'https://github.com/sohail995320/school-management', outcome: '36/36 workflow tests passing' },
+  { name: 'Kygnus PK', tag: 'Client Website · Engine Oils', hue: 20, desc: 'Product website for an engine-oil brand with catalogue pages and contact flow.', tech: ['HTML', 'CSS', 'JavaScript'], live: 'https://sohail995320.github.io/kygnus-pk/', code: 'https://github.com/sohail995320/kygnus-pk', outcome: 'Client product catalogue live on GitHub Pages', img: PIMG.kygnus },
 ]
 
 function useReveal() {
@@ -21,12 +22,12 @@ function useReveal() {
   }, [])
 }
 function Counter({ to, decimals = 0, suffix = '' }) {
-  const ref = useRef(null); const [v, setV] = useState(0)
+  const ref = useRef(null); const [v, setV] = useState(to)
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return; io.disconnect()
       const t0 = performance.now()
-      const tick = t => { const p = Math.min(1, (t - t0) / 1400); setV(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick) }
+      const tick = t => { const p = Math.min(1, (t - t0) / 1400); setV(to * (0.55 + 0.45 * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(tick) }
       requestAnimationFrame(tick)
     }, { threshold: 0.4 })
     if (ref.current) io.observe(ref.current); return () => io.disconnect()
@@ -34,6 +35,20 @@ function Counter({ to, decimals = 0, suffix = '' }) {
   return <span ref={ref}>{v.toFixed(decimals)}{suffix}</span>
 }
 
+
+
+const I = ({ d }) => (<svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>)
+const ICONS = {
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-9-9h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z',
+  app: 'M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5Zm0 4h16M8 15h4m-4 3h7',
+  brain: 'M12 3v18M8 5a3 3 0 0 0-3 3c-1.7.6-2.5 2-2 3.5-.5 1.6.3 3 2 3.5a3 3 0 0 0 3 3m8-13a3 3 0 0 1 3 3c1.7.6 2.5 2 2 3.5.5 1.6-.3 3-2 3.5a3 3 0 0 1-3 3',
+  ledger: 'M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 15h13M9 8h6m-6 4h4',
+  search: 'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm4.5 10.5L21 21',
+  target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-5a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0-3.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Z',
+  grad: 'M2 9l10-5 10 5-10 5L2 9Zm4 2.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v6',
+  lang: 'M4 6h9M8.5 4v2c0 4-2.5 7.5-5.5 9.5M6 9c1.2 2.8 3.6 5.4 6.5 6.8M13 20l4.5-9L22 20m-7.8-3h6.6',
+  bolt: 'M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z',
+}
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -83,11 +98,11 @@ function Scramble({ text }) {
     const chars = '!<>-_\\/[]{}—=+*^?#01'; let frame = 0
     const id = setInterval(() => {
       frame++
-      setOut(text.split('').map((c, i) => c === ' ' ? ' ' : (frame > i * 2 + 4 ? c : chars[Math.floor(Math.random() * chars.length)])).join(''))
-      if (frame > text.length * 2 + 6) { clearInterval(id); setOut(text) }
+      setOut(text.split('').map((c, i) => c === ' ' ? ' ' : (frame > i + 2 ? c : chars[Math.floor(Math.random() * chars.length)])).join(''))
+      if (frame > text.length + 4) { clearInterval(id); setOut(text) }
     }, 34)
   }
-  useEffect(() => { const t = setTimeout(run, 950); return () => clearTimeout(t) }, [])
+  useEffect(() => { const t = setTimeout(run, 500); return () => clearTimeout(t) }, [])
   return <span onMouseEnter={run}>{out}</span>
 }
 
@@ -101,12 +116,12 @@ function Magnetic({ children, className, href }) {
   return <a ref={ref} className={className + ' magnetic'} href={href} onMouseMove={move} onMouseLeave={() => ref.current.style.transform = ''}>{children}</a>
 }
 
-const TERM = ['$ sohail build --for your-business', '✓ website ......... live on Google', '✓ booking system .. tokens + WhatsApp', '✓ ledger/khata .... balances + reports', '✓ AI/ML ........... predictions ready', '→ digital solution shipped 🚀']
+const TERM = ['$ sohail build --for your-business', '✓ website ......... live on Google', '✓ booking system .. tokens + WhatsApp', '✓ ledger/khata .... balances + reports', '✓ AI/ML ........... predictions ready', '→ digital solution shipped','✓ SEO ............. sitemap + schema + Search Console','✓ bilingual ....... Urdu / English / Arabic RTL','→ your idea, live for real customers']
 function Terminal() {
   const [lines, setLines] = useState(0)
   useEffect(() => {
     if (reduced()) { setLines(TERM.length); return }
-    const id = setInterval(() => setLines(v => v >= TERM.length ? 0 : v + 1), 850)
+    const id = setInterval(() => setLines(v => v >= TERM.length ? TERM.length : v + 1), 620)
     return () => clearInterval(id)
   }, [])
   return (
@@ -185,8 +200,6 @@ export default function App() {
             <div className="photo-card"><strong>COMSATS Abbottabad</strong><span>BS Software Engineering · Entering 5th semester, 1 Feb 2027</span></div>
           </div>
         </section>
-
-        <div className="marquee" aria-hidden="true"><div className="marquee-track">{[...SKILLS, ...SKILLS].map((s, i) => <span key={i}>{s} ✦</span>)}</div></div>
         <div className="big-marquee" aria-hidden="true"><div className="big-track">{[0,1].map(k => <span key={k}>DIGITAL SOLUTIONS <b>✦</b> WEBSITES <b>✦</b> AI/ML <b>✦</b> BUSINESS SYSTEMS <b>✦</b> </span>)}</div></div>
         <section className="section term-section"><Terminal /></section>
 
@@ -194,22 +207,22 @@ export default function App() {
         <section id="services" className="section reveal">
           <p className="kicker">What I can build for you</p><h2>Digital solutions,<br /><span className="grad">end to end.</span></h2>
           <div className="bento">
-            <article className="card wide"><h3>🌐 Websites that win customers</h3><p>Fast, modern, mobile-first business websites in English, Urdu or Arabic — with WhatsApp contact, Google SEO and Search Console setup so customers actually find you. Proof: Bilal Field Support (Saudi Arabia), Kygnus PK.</p></article>
-            <article className="card"><h3>📱 Web apps & dashboards</h3><p>Customer portals, admin panels and role-based dashboards for your team. Proof: Mustaqim Air Services, Sahulat clinic dashboard.</p></article>
-            <article className="card"><h3>🧠 AI/ML solutions</h3><p>Prediction and smart-data features for your product, from health-risk models to automation. Proof: HealthPredict AI.</p></article>
-            <article className="card"><h3>📒 Business systems</h3><p>Booking & appointments, ledger/khata, payments, reports and PDF/Excel exports — your whole business in one system. Proof: Smart Ledger, Mustaqim, Sahulat.</p></article>
-            <article className="card wide accent"><h3>🔍 SEO & Google presence</h3><p>Google titles, schema, sitemaps and Search Console — so when people search your service in your city, they find you first. <a className="inline-cta" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project →</a></p></article>
+            <article className="card wide"><h3><I d={ICONS.globe} /> Websites that win customers</h3><p>Fast, modern, mobile-first business websites in English, Urdu or Arabic — with WhatsApp contact, Google SEO and Search Console setup so customers actually find you. Proof: Bilal Field Support (Saudi Arabia), Kygnus PK.</p></article>
+            <article className="card"><h3><I d={ICONS.app} /> Web apps & dashboards</h3><p>Customer portals, admin panels and role-based dashboards for your team. Proof: Mustaqim Air Services, Sahulat clinic dashboard.</p></article>
+            <article className="card"><h3><I d={ICONS.brain} /> AI/ML solutions</h3><p>Prediction and smart-data features for your product, from health-risk models to automation. Proof: HealthPredict AI.</p></article>
+            <article className="card"><h3><I d={ICONS.ledger} /> Business systems</h3><p>Booking & appointments, ledger/khata, payments, reports and PDF/Excel exports — your whole business in one system. Proof: Smart Ledger, Mustaqim, Sahulat.</p></article>
+            <article className="card wide accent"><h3><I d={ICONS.search} /> SEO & Google presence</h3><p>Google titles, schema, sitemaps and Search Console — so when people search your service in your city, they find you first. <a className="inline-cta" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project →</a></p></article>
           </div>
         </section>
 
         <section id="about" className="section reveal">
           <p className="kicker">About me</p><h2>Building from Dir,<br />for the world.</h2>
           <div className="bento">
-            <article className="card wide"><h3>🎯 The mission</h3><p>“Har sahulat, ek jagah” — every service in one place. I start where I live: Sahulat helps people in Dir find doctors and book appointments in Urdu, with zero login for patients.</p></article>
-            <article className="card"><h3>🧠 Research direction</h3><p>AI/ML for healthcare — HealthPredict AI predicts diabetes and heart-disease risk with Random Forest pipelines. Goal: research internship, then a PhD.</p></article>
-            <article className="card"><h3>🎓 Education</h3><p>COMSATS University Islamabad, Abbottabad Campus. CGPA 3.68, Data Structures 93/A. DigiSkills AIP301 — Artificial Intelligence using Python.</p></article>
-            <article className="card"><h3>🗣 Languages</h3><p>Pashto · Urdu · English — I build bilingual products (Urdu/English, Arabic RTL) for real users, not just demos.</p></article>
-            <article className="card wide accent"><h3>⚡ What I do best</h3><p>End-to-end products: database, backend, bilingual UI, deployment and SEO — shipped, live, and used by real people.</p></article>
+            <article className="card wide"><h3><I d={ICONS.target} /> The mission</h3><p>“Har sahulat, ek jagah” — every service in one place. I start where I live: Sahulat helps people in Dir find doctors and book appointments in Urdu, with zero login for patients.</p></article>
+            <article className="card"><h3><I d={ICONS.brain} /> Research direction</h3><p>AI/ML for healthcare — HealthPredict AI predicts diabetes and heart-disease risk with Random Forest pipelines. Goal: research internship, then a PhD.</p></article>
+            <article className="card"><h3><I d={ICONS.grad} /> Education</h3><p>COMSATS University Islamabad, Abbottabad Campus. CGPA 3.68, Data Structures 93/A. DigiSkills AIP301 — Artificial Intelligence using Python.</p></article>
+            <article className="card"><h3><I d={ICONS.lang} /> Languages</h3><p>Pashto · Urdu · English — I build bilingual products (Urdu/English, Arabic RTL) for real users, not just demos.</p></article>
+            <article className="card wide accent"><h3><I d={ICONS.bolt} /> What I do best</h3><p>End-to-end products: database, backend, bilingual UI, deployment and SEO — shipped, live, and used by real people.</p></article>
           </div>
         </section>
 
@@ -218,9 +231,9 @@ export default function App() {
           <div className="projects">
             {PROJECTS.map((p, i) => (
               <article key={p.name} className={`project reveal tilt-glare ${p.featured ? 'featured' : ''}`} style={{ transitionDelay: `${(i % 3) * 90}ms` }} onMouseMove={tilt} onMouseLeave={untilt}>
-                <div className="part" style={{ '--hue': p.hue }} aria-hidden="true"><span>{p.name.slice(0, 1)}</span><i /></div>
+                <div className="part" style={{ '--hue': p.hue }} aria-hidden="true">{p.img ? <img src={p.img} alt="" loading="lazy" /> : (<div className="mock"><div className="mock-bar"><span /><span /><span /><em>{p.name}</em></div><div className="mock-body"><b /><i className="w80" /><i className="w60" /><div className="mock-row"><u /><u /><u /></div><i className="w70" /></div></div>)}</div>
                 <p className="ptag">{p.tag}</p><h3>{p.name}</h3><p>{p.desc}</p>
-                <div className="tech">{p.tech.map(t => <span key={t}>{t}</span>)}</div>
+                <p className="outcome">{p.outcome}</p><div className="tech">{p.tech.map(t => <span key={t}>{t}</span>)}</div>
                 <div className="plinks">{p.live && <a href={p.live} target="_blank" rel="noreferrer">Live site ↗</a>}<a href={p.code} target="_blank" rel="noreferrer">Code ↗</a></div>
               </article>
             ))}
