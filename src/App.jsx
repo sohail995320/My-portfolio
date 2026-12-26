@@ -291,12 +291,12 @@ export default function App() {
         <div className="big-marquee" aria-hidden="true"><div className="big-track">{[0,1].map(k => <span key={k}>DIGITAL SOLUTIONS <b>✦</b> WEBSITES <b>✦</b> AI/ML <b>✦</b> BUSINESS SYSTEMS <b>✦</b> </span>)}</div></div>
 
         <section id="services" className="section reveal">
-          <p className="kicker">What I can build for you</p><h2>Digital solutions,<br /><span className="grad">end to end.</span></h2>
+          <p className="kicker">What I can build for you</p><h2>Digital solutions,<br /><span className="grad">end to end.</span></h2><p className="section-lead">I am a website developer from Dir, Khyber Pakhtunkhwa, building digital products for businesses in Timergara, Lower Dir and across Pakistan — and for clients abroad.</p>
           <div className="services-grid">
-            <article className="card"><h3><I d={ICONS.globe} /> Websites that win customers</h3><p>Fast, modern, mobile-first business websites in English, Urdu or Arabic — with WhatsApp contact, Google SEO and Search Console setup so customers actually find you. Proof: Bilal Field Support (Saudi Arabia), Kygnus PK.</p></article>
-            <article className="card"><h3><I d={ICONS.app} /> Web apps & dashboards</h3><p>Customer portals, admin panels and role-based dashboards for your team. Proof: Mustaqim Air Services, Sahulat clinic dashboard.</p></article>
+            <article className="card"><h3><I d={ICONS.globe} /> Websites that win customers</h3><p>Fast, modern, mobile-first business websites — including bilingual Urdu websites for Pakistan and Arabic RTL sites — with WhatsApp contact, Google SEO and Search Console setup so customers actually find you. Proof: Bilal Field Support (Saudi Arabia), Kygnus PK.</p></article>
+            <article className="card"><h3><I d={ICONS.app} /> Web apps & dashboards</h3><p>Customer portals, admin panels and role-based dashboards for your team — like a clinic booking website for patients in Pakistan, or a travel agency website with bookings and payments. Proof: Mustaqim Air Services, Sahulat clinic dashboard.</p></article>
             <article className="card"><h3><I d={ICONS.brain} /> AI/ML solutions</h3><p>Prediction and smart-data features for your product, from health-risk models to automation. Proof: HealthPredict AI.</p></article>
-            <article className="card"><h3><I d={ICONS.ledger} /> Business systems</h3><p>Booking & appointments, ledger/khata, payments, reports and PDF/Excel exports — your whole business in one system. Proof: Smart Ledger, Mustaqim, Sahulat.</p></article>
+            <article className="card"><h3><I d={ICONS.ledger} /> Business systems</h3><p>Booking & appointments, ledger khata software, payments, reports and PDF/Excel exports — your whole business in one system, in Urdu and English. Proof: Smart Ledger, Mustaqim, Sahulat.</p></article>
             <article className="card service-seo"><h3><I d={ICONS.search} /> SEO & Google presence</h3><p>Google titles, schema, sitemaps and Search Console — so when people search your service in your city, they find you first. <a className="inline-cta" href={WA_LINK} target="_blank" rel="noreferrer">Start your project →</a></p></article>
           </div>
         </section>
