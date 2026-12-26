@@ -270,6 +270,7 @@ export default function App() {
             <p className="lead">Websites, web apps, AI/ML solutions and complete business systems — booking, ledger/khata, dashboards and Google presence. Built end-to-end, bilingual Urdu/English/Arabic, and proven live for clients in Pakistan and Saudi Arabia.</p>
             <div className="cta-row">
               <Magnetic className="btn primary" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project →</Magnetic><a className="btn ghost" href="#projects">See proof of work</a>
+              <a className="btn ghost" href="https://wa.me/923209351474?text=Assalamualaikum%20Sohail%2C%20I%20have%20a%20project%20idea" target="_blank" rel="noreferrer">WhatsApp me</a>
               <a className="btn ghost" href="https://github.com/sohail995320" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
             <div className="stats">
@@ -366,6 +367,7 @@ export default function App() {
           <p className="badge"><span className="dot" /> Now booking new projects</p>
           <div className="cta-row center">
             <Magnetic className="btn primary" href="mailto:sohailkhan995320@gmail.com">sohailkhan995320@gmail.com</Magnetic>
+            <a className="btn ghost" href="https://wa.me/923209351474?text=Assalamualaikum%20Sohail%2C%20I%20have%20a%20project%20idea" target="_blank" rel="noreferrer">WhatsApp · +92 320 9351474</a>
             <a className="btn ghost" href="https://github.com/sohail995320" target="_blank" rel="noreferrer">github.com/sohail995320 ↗</a>
           </div>
         </section>
