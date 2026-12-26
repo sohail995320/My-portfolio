@@ -319,3 +319,20 @@ html,body{overflow-x:hidden;max-width:100%}
  .project:nth-child(7),.project:nth-child(8),.project:last-child{grid-column:auto;width:auto;justify-self:stretch}
 }
 @media(max-width:679px){.projects{grid-template-columns:minmax(0,1fr)}.part,.project:hover .part{height:180px}}
+
+/* ===== v8 cover scaling fix ===== */
+.part{position:relative;overflow:hidden;height:190px;padding:0}
+.cover{position:relative;overflow:hidden;width:100%;height:100%;padding:0;display:block}
+.cover-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;box-sizing:border-box}
+.part .cover-icon{width:44px;height:44px;border-radius:14px;flex:none}
+.part .cover-icon .icon{width:24px;height:24px}
+.part .cover-name{font-size:clamp(18px,2vw,22px);line-height:1.2;max-width:100%;overflow-wrap:break-word;text-wrap:balance}
+.part .cover-cat{font-size:11px;letter-spacing:2px;line-height:1.5;max-width:90%;overflow-wrap:break-word;text-wrap:balance}
+.cover-ring{width:130px;height:130px}
+.services-grid{align-items:stretch}
+.services-grid .card{height:100%;display:flex;flex-direction:column;box-sizing:border-box}
+.services-grid .service-seo{background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(52,211,153,.09),transparent 45%),linear-gradient(160deg,rgba(20,36,54,.85),rgba(9,18,30,.9));border-color:rgba(148,197,255,.13)}
+.stats{margin-top:32px;gap:clamp(14px,3vw,32px)}
+.stats strong,.stats strong span{font-size:clamp(20px,2.4vw,26px)!important}
+#about .terminal{margin-top:28px}
+@media(max-width:679px){.part,.project:hover .part{height:180px}}

@@ -126,9 +126,11 @@ function ProjectCover({ p }) {
     <div className="cover" role="img" aria-label={`${p.name} cover art`}>
       <span className="cover-orb a" aria-hidden="true" /><span className="cover-orb b" aria-hidden="true" />
       <span className="cover-ring" aria-hidden="true" />
-      <span className="cover-icon"><I d={ICONS[p.icon]} /></span>
-      <strong className="cover-name">{p.name}</strong>
-      <span className="cover-cat">{p.cat}</span>
+      <span className="cover-inner">
+        <span className="cover-icon"><I d={ICONS[p.icon]} /></span>
+        <strong className="cover-name">{p.name}</strong>
+        <span className="cover-cat">{p.cat}</span>
+      </span>
     </div>
   )
 }
@@ -197,7 +199,7 @@ export default function App() {
         <section className="hero">
           <div className="hero-text">
             <p className="badge reveal in"><span className="dot" /> Dir, Khyber Pakhtunkhwa · Pakistan</p>
-            <h1>I provide <span className="grad"><Scramble text="digital solutions" /></span> for your idea or business</h1><p className="byline">— Sohail Khan, developer from Dir, Pakistan</p>
+            <h1>I provide <span className="grad"><Scramble text="digital solutions" /></span> for your idea or business</h1><p className="byline">— Sohail Khan</p>
             <p className="role" aria-label={ROLES[role]}><span aria-hidden="true">{typed}</span><span className="caret" aria-hidden="true" /></p>
             <p className="lead">Websites, web apps, AI/ML solutions and complete business systems — booking, ledger/khata, dashboards and Google presence. Built end-to-end, bilingual Urdu/English/Arabic, and proven live for clients in Pakistan and Saudi Arabia.</p>
             <div className="cta-row">
@@ -210,7 +212,6 @@ export default function App() {
               <div><strong><Counter to={5} /></strong><span>Live websites</span></div>
               <div><strong>2028</strong><span>Expected graduation</span></div>
             </div>
-            <Terminal />
           </div>
           <figure className="photo-wrap reveal in tilt-glare" onMouseMove={tilt} onMouseLeave={untilt}>
             <div className="photo-ring" aria-hidden="true" />
@@ -240,6 +241,7 @@ export default function App() {
             <article className="card"><h3><I d={ICONS.lang} /> Languages</h3><p>Pashto · Urdu · English — I build bilingual products (Urdu/English, Arabic RTL) for real users, not just demos.</p></article>
             <article className="card wide accent"><h3><I d={ICONS.bolt} /> What I do best</h3><p>End-to-end products: database, backend, bilingual UI, deployment and SEO — shipped, live, and used by real people.</p></article>
           </div>
+          <Terminal />
         </section>
 
         <section id="projects" className="section">
