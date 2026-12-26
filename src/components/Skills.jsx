@@ -33,23 +33,23 @@ export default function Skills() {
   }, []);
 
   const skillCards = [
-    { icon: '⚡', title: 'Frontend', type: 'fe', items: ['HTML5 & CSS3', 'JavaScript ES6+', 'React.js', 'Tailwind CSS', 'Responsive Design'] },
-    { icon: '☕', title: 'Java', type: 'java', items: ['Core Java', 'OOP Principles', 'Spring Boot', 'Maven', 'JDBC'] },
-    { icon: '🔧', title: 'Backend', type: 'be', items: ['Node.js', 'Express.js', 'REST APIs', 'JWT Auth', 'MVC Pattern'] },
-    { icon: '🗄️', title: 'Tools & DB', type: 'db', items: ['Git & GitHub', 'MongoDB', 'MySQL', 'Docker', 'Postman'] },
+    { icon: '🤖', title: 'AI / ML', type: 'ai', items: ['Python', 'scikit-learn', 'pandas', 'Random Forest', 'Streamlit'] },
+    { icon: '⚡', title: 'Frontend', type: 'fe', items: ['HTML5 & CSS3', 'JavaScript', 'TypeScript', 'React', 'Tailwind CSS'] },
+    { icon: '🔧', title: 'Backend & Cloud', type: 'be', items: ['Firebase', 'Supabase', 'Firestore', 'Row-Level Security', 'REST APIs'] },
+    { icon: '🗄️', title: 'Tools & DB', type: 'db', items: ['Git & GitHub', 'MySQL', 'Postgres', 'Docker', 'Playwright'] },
   ];
 
   const skillTags = [
-    { name: 'HTML5', cat: 'fe' }, { name: 'CSS3', cat: 'fe' }, { name: 'JavaScript', cat: 'fe' }, { name: 'React.js', cat: 'fe' }, { name: 'Tailwind CSS', cat: 'fe' },
-    { name: 'Java', cat: 'java' }, { name: 'Spring Boot', cat: 'java' }, { name: 'OOP', cat: 'java' }, { name: 'JDBC', cat: 'java' },
-    { name: 'Node.js', cat: 'be' }, { name: 'Express.js', cat: 'be' }, { name: 'REST APIs', cat: 'be' },
-    { name: 'MongoDB', cat: 'db' }, { name: 'MySQL', cat: 'db' },
-    { name: 'Git', cat: 'tools' }, { name: 'GitHub', cat: 'tools' }, { name: 'Docker', cat: 'tools' }, { name: 'Postman', cat: 'tools' }, { name: 'VS Code', cat: 'tools' }
+    { name: 'Python', cat: 'ai' }, { name: 'scikit-learn', cat: 'ai' }, { name: 'pandas', cat: 'ai' }, { name: 'Streamlit', cat: 'ai' },
+    { name: 'HTML5', cat: 'fe' }, { name: 'CSS3', cat: 'fe' }, { name: 'JavaScript', cat: 'fe' }, { name: 'TypeScript', cat: 'fe' }, { name: 'React', cat: 'fe' }, { name: 'Tailwind CSS', cat: 'fe' },
+    { name: 'Firebase', cat: 'be' }, { name: 'Supabase', cat: 'be' }, { name: 'REST APIs', cat: 'be' },
+    { name: 'MySQL', cat: 'db' }, { name: 'Postgres', cat: 'db' },
+    { name: 'Git', cat: 'tools' }, { name: 'GitHub', cat: 'tools' }, { name: 'Docker', cat: 'tools' }, { name: 'Playwright', cat: 'tools' }
   ];
 
   const tagColors = {
     fe: 'bg-[rgba(200,245,71,0.07)] border-[rgba(200,245,71,0.2)] text-[#c8f547]',
-    java: 'bg-[rgba(251,146,60,0.07)] border-[rgba(251,146,60,0.2)] text-[#fb923c]',
+    ai: 'bg-[rgba(251,146,60,0.07)] border-[rgba(251,146,60,0.2)] text-[#fb923c]',
     be: 'bg-[rgba(56,189,248,0.07)] border-[rgba(56,189,248,0.2)] text-[#38bdf8]',
     db: 'bg-[rgba(167,139,250,0.07)] border-[rgba(167,139,250,0.2)] text-[#a78bfa]',
     tools: 'bg-[rgba(110,231,183,0.07)] border-[rgba(110,231,183,0.2)] text-[#6ee7b7]'
@@ -57,7 +57,7 @@ export default function Skills() {
 
   const lineColors = {
     fe: 'from-[#c8f547] to-[#a8e023]',
-    java: 'from-[#fb923c] to-[#f59e0b]',
+    ai: 'from-[#fb923c] to-[#f59e0b]',
     be: 'from-[#38bdf8] to-[#818cf8]',
     db: 'from-[#a78bfa] to-[#38bdf8]'
   };
@@ -72,7 +72,7 @@ export default function Skills() {
         <div className="mb-16">
           <div className="font-['Fira_Code'] text-xs text-[#c8f547] tracking-widest mb-4">// What I Know</div>
           <h2 className="font-['Fraunces'] text-[clamp(38px,5.5vw,64px)] font-black tracking-[-2.5px] line-height-1 mb-4">My Toolkit</h2>
-          <p className="text-[#6b8aaa] text-[17px] max-w-[540px] line-height-1.75">Full-stack toolkit for building real, production-ready applications — from pixel-perfect UIs to scalable backends.</p>
+          <p className="text-[#6b8aaa] text-[17px] max-w-[540px] line-height-1.75">AI/ML and full-stack toolkit behind Sohail Khan's live platforms and healthcare projects.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-[#132030] rounded-2xl overflow-hidden border border-[#132030] mb-12">

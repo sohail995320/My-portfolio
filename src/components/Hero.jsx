@@ -84,10 +84,10 @@ export default function Hero() {
     let typeAnimId;
     if (roleEl) {
       const texts = [
-        'Frontend & Java Developer',
-        'React & CSS Specialist',
-        'Full-Stack Engineer',
-        'Clean Code Enthusiast',
+        'AI/ML for Healthcare',
+        'Software Engineering Student',
+        'Full-Stack Developer',
+        'Builder of Sahulat',
       ];
       let ti = 0, ci = 0, deleting = false, paused = false;
 
@@ -144,14 +144,13 @@ export default function Hero() {
           </h1>
           <div className="flex items-center gap-3 font-['Fira_Code'] text-sm text-[#38bdf8] tracking-wider mb-6">
             <span className="w-8 h-[1px] bg-[#38bdf8] shrink-0" />
-            <span className="typing-target">Frontend &amp; Java Developer</span>
+            <span className="typing-target">AI/ML Developer · COMSATS Abbottabad</span>
           </div>
           <p className="text-[17px] color-[#6b8aaa] line-height-1.8 max-w-[500px] mb-8 text-[#6b8aaa]">
-            I craft <strong className="text-[#ddeeff] font-semibold">pixel-perfect interfaces</strong> and build{' '}
-            <strong className="text-[#ddeeff] font-semibold">robust Java backends</strong> — turning complex ideas into clean, fast, production-ready apps that users love.
+            BS Software Engineering student at <strong className="text-[#ddeeff] font-semibold">COMSATS Abbottabad</strong> (CGPA 3.68), entering 3rd year in February 2027 — building <strong className="text-[#ddeeff] font-semibold">AI/ML for healthcare</strong> and full-stack platforms from Dir, Pakistan.
           </p>
           <div className="flex flex-wrap gap-2 mb-10">
-            {['React', 'JavaScript', 'Java', 'Spring Boot', 'Node.js', 'MongoDB'].map((tech) => (
+            {['Python', 'scikit-learn', 'React', 'TypeScript', 'Firebase', 'Supabase'].map((tech) => (
               <span key={tech} className="bg-[#0b1726] border border-[#1c3050] text-[#6b8aaa] px-3.5 py-1.5 rounded-full text-xs font-['Fira_Code'] transition-all duration-200 hover:border-[#c8f547] hover:text-[#c8f547] hover:-translate-y-0.5 cursor-default">
                 {tech}
               </span>
@@ -178,14 +177,14 @@ export default function Hero() {
               </div>
             </div>
             <div className="font-['Fraunces'] text-[22px] font-bold text-center mb-1">Sohail Khan</div>
-            <div className="font-['Fira_Code'] text-[11px] text-[#c8f547] text-center tracking-wider mb-6">Frontend &amp; Java Developer</div>
+            <div className="font-['Fira_Code'] text-[11px] text-[#c8f547] text-center tracking-wider mb-6">AI/ML Developer · COMSATS Abbottabad</div>
             <div className="h-[1px] bg-[#04080f] mb-6" />
             <ul className="list-none flex flex-col gap-3 mb-5">
               <li className="flex items-center gap-3 text-size-[13px] text-[#6b8aaa]">
                 <span className="w-7 h-7 shrink-0 bg-[rgba(200,245,71,0.12)] rounded-lg flex items-center justify-center text-[#c8f547]">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
                 </span>
-                Abbottabad, Pakistan
+                Dir, Khyber Pakhtunkhwa, Pakistan
               </li>
               <li className="flex items-center gap-3 text-size-[13px] text-[#6b8aaa]">
                 <span className="w-7 h-7 shrink-0 bg-[rgba(200,245,71,0.12)] rounded-lg flex items-center justify-center text-[#c8f547]">
@@ -197,7 +196,7 @@ export default function Hero() {
                 <span className="w-7 h-7 shrink-0 bg-[rgba(200,245,71,0.12)] rounded-lg flex items-center justify-center text-[#c8f547]">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
                 </span>
-                6+ Projects Completed
+                7 Featured Projects
               </li>
             </ul>
             <div className="flex items-center gap-2.5 bg-[rgba(200,245,71,0.06)] border border-[rgba(200,245,71,0.2)] rounded-xl p-2.5 font-['Fira_Code'] text-[11px] text-[#c8f547] tracking-wider">
