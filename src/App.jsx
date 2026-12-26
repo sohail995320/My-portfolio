@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import photo from './photo.js'
 
-const ROLES = ['AI/ML Developer', 'Full-Stack Builder', 'Healthcare Tech Maker', 'Software Engineering Student']
+const ROLES = ['Websites that win customers', 'Web apps & dashboards', 'AI/ML solutions', 'Booking & ledger systems', 'SEO & Google presence']
 const SKILLS = ['Python', 'scikit-learn', 'pandas', 'Streamlit', 'React', 'TypeScript', 'JavaScript', 'Firebase', 'Supabase', 'Tailwind CSS', 'Git & GitHub', 'MySQL']
 const PROJECTS = [
   { name: 'HealthPredict AI', tag: 'ML · Healthcare · Group project (team of 3)', desc: 'Diabetes and heart-disease prediction with Random Forest pipelines, trained in notebooks and served through a Streamlit app.', tech: ['Python', 'scikit-learn', 'Streamlit'], live: null, code: 'https://github.com/sohail995320/healthpredict-ai', featured: true },
@@ -58,19 +58,19 @@ export default function App() {
       <div className="cursor-glow" ref={glowRef} aria-hidden="true" />
       <header className="nav">
         <a className="logo" href="#top">SK<span>.</span></a>
-        <nav>{[['About', '#about'], ['Projects', '#projects'], ['Skills', '#skills'], ['Contact', '#contact']].map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>
-        <a className="nav-cta" href="mailto:sohailkhan995320@gmail.com">Hire / Collaborate</a>
+        <nav>{[['Services', '#services'], ['Work', '#projects'], ['About', '#about'], ['Contact', '#contact']].map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>
+        <a className="nav-cta" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project</a>
       </header>
 
       <main id="top">
         <section className="hero">
           <div className="hero-text">
             <p className="badge reveal in"><span className="dot" /> Dir, Khyber Pakhtunkhwa · Pakistan</p>
-            <h1>Sohail <span className="grad">Khan</span></h1>
+            <h1>I provide <span className="grad">digital solutions</span> for your idea or business</h1><p className="byline">— Sohail Khan, developer from Dir, Pakistan</p>
             <p className="role">{typed}<span className="caret" /></p>
-            <p className="lead">BS Software Engineering student at <strong>COMSATS Abbottabad</strong> building AI/ML for healthcare and full-stack platforms people actually use — from Sahulat in Dir to client work in Saudi Arabia.</p>
+            <p className="lead">Websites, web apps, AI/ML solutions and complete business systems — booking, ledger/khata, dashboards and Google presence. Built end-to-end, bilingual Urdu/English/Arabic, and proven live for clients in Pakistan and Saudi Arabia.</p>
             <div className="cta-row">
-              <a className="btn primary" href="#projects">View Projects →</a>
+              <a className="btn primary" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project →</a><a className="btn ghost" href="#projects">See proof of work</a>
               <a className="btn ghost" href="https://github.com/sohail995320" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
             <div className="stats">
@@ -89,8 +89,20 @@ export default function App() {
 
         <div className="marquee" aria-hidden="true"><div className="marquee-track">{[...SKILLS, ...SKILLS].map((s, i) => <span key={i}>{s} ✦</span>)}</div></div>
 
+        
+        <section id="services" className="section reveal">
+          <p className="kicker">What I can build for you</p><h2>Digital solutions,<br /><span className="grad">end to end.</span></h2>
+          <div className="bento">
+            <article className="card wide"><h3>🌐 Websites that win customers</h3><p>Fast, modern, mobile-first business websites in English, Urdu or Arabic — with WhatsApp contact, Google SEO and Search Console setup so customers actually find you. Proof: Bilal Field Support (Saudi Arabia), Kygnus PK.</p></article>
+            <article className="card"><h3>📱 Web apps & dashboards</h3><p>Customer portals, admin panels and role-based dashboards for your team. Proof: Mustaqim Air Services, Sahulat clinic dashboard.</p></article>
+            <article className="card"><h3>🧠 AI/ML solutions</h3><p>Prediction and smart-data features for your product, from health-risk models to automation. Proof: HealthPredict AI.</p></article>
+            <article className="card"><h3>📒 Business systems</h3><p>Booking & appointments, ledger/khata, payments, reports and PDF/Excel exports — your whole business in one system. Proof: Smart Ledger, Mustaqim, Sahulat.</p></article>
+            <article className="card wide accent"><h3>🔍 SEO & Google presence</h3><p>Google titles, schema, sitemaps and Search Console — so when people search your service in your city, they find you first. <a className="inline-cta" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project →</a></p></article>
+          </div>
+        </section>
+
         <section id="about" className="section reveal">
-          <p className="kicker">01 · About</p><h2>Building from Dir,<br />for the world.</h2>
+          <p className="kicker">About me</p><h2>Building from Dir,<br />for the world.</h2>
           <div className="bento">
             <article className="card wide"><h3>🎯 The mission</h3><p>“Har sahulat, ek jagah” — every service in one place. I start where I live: Sahulat helps people in Dir find doctors and book appointments in Urdu, with zero login for patients.</p></article>
             <article className="card"><h3>🧠 Research direction</h3><p>AI/ML for healthcare — HealthPredict AI predicts diabetes and heart-disease risk with Random Forest pipelines. Goal: research internship, then a PhD.</p></article>
@@ -101,7 +113,7 @@ export default function App() {
         </section>
 
         <section id="projects" className="section">
-          <p className="kicker reveal">02 · Projects</p><h2 className="reveal">Selected work</h2>
+          <p className="kicker reveal">Proof of work</p><h2 className="reveal">Real projects,<br />real businesses.</h2>
           <div className="projects">
             {PROJECTS.map((p, i) => (
               <article key={p.name} className={`project reveal ${p.featured ? 'featured' : ''}`} style={{ transitionDelay: `${(i % 3) * 90}ms` }} onMouseMove={tilt} onMouseLeave={untilt}>
@@ -114,13 +126,13 @@ export default function App() {
         </section>
 
         <section id="skills" className="section reveal">
-          <p className="kicker">03 · Skills</p><h2>Toolbox</h2>
+          <p className="kicker">Toolbox</p><h2>Toolbox</h2>
           <div className="skill-grid">{SKILLS.map(s => <span key={s} className="skill">{s}</span>)}</div>
         </section>
 
         <section id="contact" className="section contact reveal">
-          <p className="kicker">04 · Contact</p><h2>Let's build<br /><span className="grad">something real.</span></h2>
-          <p>Internships, research, collaboration or a product for your business — my inbox is open.</p>
+          <p className="kicker">Start your project</p><h2>Have an idea?<br /><span className="grad">Let's build it.</span></h2>
+          <p>Tell me about your idea or business — website, app, AI solution or complete system. I reply personally. Research internships and collaboration welcome too.</p>
           <div className="cta-row center">
             <a className="btn primary" href="mailto:sohailkhan995320@gmail.com">sohailkhan995320@gmail.com</a>
             <a className="btn ghost" href="https://github.com/sohail995320" target="_blank" rel="noreferrer">github.com/sohail995320 ↗</a>
