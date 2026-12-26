@@ -131,7 +131,7 @@ function ProjectCover({ p, onPlay }) {
   useEffect(() => {
     if (!shot || !ref.current || reduced()) return
     const el = ref.current
-    const io = new IntersectionObserver(([e]) => el.classList.toggle('inview', e.isIntersecting), { threshold: 0.55 })
+    const io = new IntersectionObserver(([e]) => el.classList.toggle('inview', e.isIntersecting), { threshold: 0.35 })
     io.observe(el); return () => io.disconnect()
   }, [shot])
   return (
@@ -147,10 +147,6 @@ function ProjectCover({ p, onPlay }) {
         <span className="cover-cat">{p.cat}</span>
       </span>
       </>)}
-      <span className="cover-overlay" aria-hidden="true">
-        <span className="cover-play"><span className="play-tri" /></span>
-        <span className="cover-play-label">{p.live ? 'Live preview' : 'Animated demo'}</span>
-      </span>
     </button>
   )
 }
@@ -342,7 +338,7 @@ export default function App() {
                 <div className="part" style={{ '--hue': p.hue }}><ProjectCover p={p} onPlay={setPreview} /></div>
                 <p className="ptag">{p.tag}</p><h3>{p.name}</h3><p>{p.desc}</p>
                 <p className="outcome">{p.outcome}</p><div className="tech">{p.tech.map(t => <span key={t}>{t}</span>)}</div>
-                <div className="plinks">{p.live && <a href={p.live} target="_blank" rel="noreferrer">Live site ↗</a>}<a href={p.code} target="_blank" rel="noreferrer">Code ↗</a></div>
+                <div className="plinks"><button type="button" className="preview-link" onClick={() => setPreview(p)}>{p.live ? 'Live preview ↗' : 'Animated demo ↗'}</button>{p.live && <a href={p.live} target="_blank" rel="noreferrer">Live site ↗</a>}<a href={p.code} target="_blank" rel="noreferrer">Code ↗</a></div>
               </article>
             ))}
             <a className="project cta-card reveal tilt-glare" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project" onMouseMove={tilt} onMouseLeave={untilt}>
