@@ -88,3 +88,61 @@ footer a:hover{color:#6ee7b7}
 .byline{color:#9db4c6;font-weight:600;margin-bottom:6px}
 h1{font-size:clamp(40px,6.4vw,72px);letter-spacing:-2px}
 .inline-cta{color:#6ee7b7;font-weight:800}
+
+/* ===== v2 mind-blowing layer ===== */
+:root{--sy:0px}
+html{scrollbar-width:thin;scrollbar-color:#10b981 #050a12}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#050a12}::-webkit-scrollbar-thumb{background:linear-gradient(#10b981,#0e7490);border-radius:99px;border:2px solid #050a12}
+.particles{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.85}
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;background:linear-gradient(90deg,#34d399,#22d3ee,#a3e635);transform-origin:0 50%;box-shadow:0 0 14px rgba(52,211,153,.8)}
+.preloader{position:fixed;inset:0;z-index:200;background:#04080f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;animation:preOut .45s ease .62s both}
+@keyframes preOut{to{opacity:0;visibility:hidden}}
+.pre-logo{font-size:76px;font-weight:900;letter-spacing:-3px;animation:prePop .6s cubic-bezier(.2,1.6,.3,1) both}
+.pre-logo span{color:#10b981}
+@keyframes prePop{from{transform:scale(.6);opacity:0;filter:blur(10px)}to{transform:scale(1);opacity:1;filter:none}}
+.pre-bar{width:180px;height:3px;background:rgba(148,197,255,.18);border-radius:99px;overflow:hidden}
+.pre-bar i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#22d3ee);animation:preFill .62s ease both}
+@keyframes preFill{from{width:0}to{width:100%}}
+.preloader p{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:3px;color:#7d94a9}
+.o1{transform:translateY(calc(var(--sy)*.12))}.o2{transform:translateY(calc(var(--sy)*-.08))}.o3{transform:translateY(calc(var(--sy)*.06))}
+.magnetic{transition:transform .18s ease,box-shadow .25s,background .25s,color .25s;will-change:transform}
+.tilt-glare{position:relative}
+.tilt-glare::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(110,231,183,.16),transparent 45%);opacity:0;transition:opacity .3s;z-index:3}
+.tilt-glare:hover::after{opacity:1}
+.photo-wrap{transition:transform .35s}
+.big-marquee{overflow:hidden;padding:26px 0 6px;position:relative;z-index:2;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.big-track{display:flex;width:max-content;animation:scroll 22s linear infinite;font-size:clamp(44px,8vw,86px);font-weight:900;letter-spacing:-2px;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(110,231,183,.45)}
+.big-track b{color:#10b981;-webkit-text-stroke:0}
+.term-section{padding-top:34px}
+.terminal{max-width:760px;margin:auto;background:rgba(4,12,10,.88);border:1px solid rgba(52,211,153,.35);border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 44px rgba(16,185,129,.14)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:rgba(15,28,44,.9);border-bottom:1px solid rgba(148,197,255,.12)}
+.term-bar span{width:11px;height:11px;border-radius:50%}
+.term-bar span:nth-child(1){background:#f87171}.term-bar span:nth-child(2){background:#fbbf24}.term-bar span:nth-child(3){background:#34d399}
+.term-bar em{margin-left:8px;font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#7d94a9}
+.terminal pre{padding:20px 22px;font-family:ui-monospace,Menlo,monospace;font-size:clamp(12.5px,3.4vw,15px);line-height:1.9;color:#6ee7b7;min-height:190px;white-space:pre-wrap;word-break:break-word}
+.card,.project{position:relative}
+.card::before,.project::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,rgba(52,211,153,.85),rgba(34,211,238,.85),transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::before,.project:hover::before{opacity:1;animation:angSpin 2.6s linear infinite}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes angSpin{to{--ang:360deg}}
+.card{background-image:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(52,211,153,.09),transparent 45%),linear-gradient(160deg,rgba(20,36,54,.85),rgba(9,18,30,.9))}
+.section h2,.section .kicker{clip-path:inset(0 0 0 0)}
+.reveal h2{animation:none}
+.reveal.in h2{animation:clipUp .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes clipUp{from{clip-path:inset(100% 0 0 0);transform:translateY(26px);opacity:0}to{clip-path:inset(0 0 0 0);transform:none;opacity:1}}
+.part{height:104px;border-radius:14px;margin:-6px -6px 4px;position:relative;overflow:hidden;background:linear-gradient(130deg,hsl(var(--hue) 85% 32%),hsl(calc(var(--hue) + 55) 90% 18%) 60%,#07121f);display:flex;align-items:center;justify-content:center;transition:height .45s cubic-bezier(.2,.8,.2,1)}
+.project:hover .part{height:138px}
+.part span{font-size:58px;font-weight:900;color:rgba(255,255,255,.92);text-shadow:0 8px 30px rgba(0,0,0,.45);transition:transform .45s}
+.project:hover .part span{transform:scale(1.18) rotate(-4deg)}
+.part i{position:absolute;inset:0;background:radial-gradient(circle at 22% 18%,rgba(255,255,255,.35),transparent 42%),repeating-linear-gradient(115deg,transparent 0 16px,rgba(255,255,255,.06) 16px 17px);animation:partShift 7s linear infinite}
+@keyframes partShift{to{background-position:120px 0,120px 0}}
+.bento .card{transition:transform .35s,border-color .35s,box-shadow .35s}
+.skill{transition:.25s}
+@media(max-width:560px){.big-track{font-size:42px}.terminal pre{min-height:205px}.part{height:88px}.project:hover .part{height:104px}}
+@media(prefers-reduced-motion:reduce){.preloader{display:none}.particles{display:none}.big-track,.marquee-track{animation:none}}
+.reveal.in .card,.reveal.in .skill{animation:cardIn .7s cubic-bezier(.2,.8,.2,1) both}
+.reveal.in .card:nth-child(2),.reveal.in .skill:nth-child(2){animation-delay:.07s}
+.reveal.in .card:nth-child(3),.reveal.in .skill:nth-child(3){animation-delay:.14s}
+.reveal.in .card:nth-child(4),.reveal.in .skill:nth-child(4){animation-delay:.21s}
+.reveal.in .card:nth-child(5),.reveal.in .skill:nth-child(5){animation-delay:.28s}
+@keyframes cardIn{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}

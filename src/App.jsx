@@ -4,13 +4,13 @@ import photo from './photo.js'
 const ROLES = ['Websites that win customers', 'Web apps & dashboards', 'AI/ML solutions', 'Booking & ledger systems', 'SEO & Google presence']
 const SKILLS = ['Python', 'scikit-learn', 'pandas', 'Streamlit', 'React', 'TypeScript', 'JavaScript', 'Firebase', 'Supabase', 'Tailwind CSS', 'Git & GitHub', 'MySQL']
 const PROJECTS = [
-  { name: 'HealthPredict AI', tag: 'ML · Healthcare · Group project (team of 3)', desc: 'Diabetes and heart-disease prediction with Random Forest pipelines, trained in notebooks and served through a Streamlit app.', tech: ['Python', 'scikit-learn', 'Streamlit'], live: null, code: 'https://github.com/sohail995320/healthpredict-ai', featured: true },
-  { name: 'Sahulat سہولت', tag: 'Health Platform · Dir, Pakistan', desc: '“Har sahulat, ek jagah” — bilingual Urdu/English doctor discovery and appointment booking with clinic dashboards, tokens and WhatsApp.', tech: ['React', 'Firebase', 'Firestore'], live: 'https://sohail995320.github.io/sahulat/', code: 'https://github.com/sohail995320/sahulat', featured: true },
-  { name: 'Mustaqim Air Services', tag: 'Travel Platform · Timergara', desc: 'Bilingual travel-agency platform: bookings, customer portal, payments, ledger, reports and PDF/Excel exports.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://mustaqim-air-services.web.app/', code: 'https://github.com/sohail995320/mustaqim-air-services' },
-  { name: 'Smart Ledger', tag: 'SaaS · Bilingual Khata', desc: 'English/Urdu ledger SaaS for small businesses — customers, suppliers, balances, reversals and printable statements with row-level security.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://still-feather-a923.sohailkhan995320.workers.dev/', code: 'https://github.com/sohail995320/smart-ledger' },
-  { name: 'Bilal Field Support', tag: 'Client Website · Saudi Arabia', desc: 'English/Arabic RTL business website for a Saudi field-support company — 8 services, request form and WhatsApp contact.', tech: ['React', 'TypeScript', 'Firebase'], live: 'https://bilal-field-support.web.app/', code: 'https://github.com/sohail995320/bilal-field-support' },
-  { name: 'School Management System', tag: 'Full-Stack Practice Project', desc: 'School administration system with tested workflows, built solo as a full-stack practice project.', tech: ['Node.js', 'PostgreSQL'], live: null, code: 'https://github.com/sohail995320/school-management' },
-  { name: 'Kygnus PK', tag: 'Client Website · Engine Oils', desc: 'Product website for an engine-oil brand with catalogue pages and contact flow.', tech: ['HTML', 'CSS', 'JavaScript'], live: 'https://sohail995320.github.io/kygnus-pk/', code: 'https://github.com/sohail995320/kygnus-pk' },
+  { name: 'HealthPredict AI', tag: 'ML · Healthcare · Group project (team of 3)', hue: 160, desc: 'Diabetes and heart-disease prediction with Random Forest pipelines, trained in notebooks and served through a Streamlit app.', tech: ['Python', 'scikit-learn', 'Streamlit'], live: null, code: 'https://github.com/sohail995320/healthpredict-ai', featured: true },
+  { name: 'Sahulat سہولت', tag: 'Health Platform · Dir, Pakistan', hue: 190, desc: '“Har sahulat, ek jagah” — bilingual Urdu/English doctor discovery and appointment booking with clinic dashboards, tokens and WhatsApp.', tech: ['React', 'Firebase', 'Firestore'], live: 'https://sohail995320.github.io/sahulat/', code: 'https://github.com/sohail995320/sahulat', featured: true },
+  { name: 'Mustaqim Air Services', tag: 'Travel Platform · Timergara', hue: 210, desc: 'Bilingual travel-agency platform: bookings, customer portal, payments, ledger, reports and PDF/Excel exports.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://mustaqim-air-services.web.app/', code: 'https://github.com/sohail995320/mustaqim-air-services' },
+  { name: 'Smart Ledger', tag: 'SaaS · Bilingual Khata', hue: 150, desc: 'English/Urdu ledger SaaS for small businesses — customers, suppliers, balances, reversals and printable statements with row-level security.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://still-feather-a923.sohailkhan995320.workers.dev/', code: 'https://github.com/sohail995320/smart-ledger' },
+  { name: 'Bilal Field Support', tag: 'Client Website · Saudi Arabia', hue: 35, desc: 'English/Arabic RTL business website for a Saudi field-support company — 8 services, request form and WhatsApp contact.', tech: ['React', 'TypeScript', 'Firebase'], live: 'https://bilal-field-support.web.app/', code: 'https://github.com/sohail995320/bilal-field-support' },
+  { name: 'School Management System', tag: 'Full-Stack Practice Project', hue: 260, desc: 'School administration system with tested workflows, built solo as a full-stack practice project.', tech: ['Node.js', 'PostgreSQL'], live: null, code: 'https://github.com/sohail995320/school-management' },
+  { name: 'Kygnus PK', tag: 'Client Website · Engine Oils', hue: 20, desc: 'Product website for an engine-oil brand with catalogue pages and contact flow.', tech: ['HTML', 'CSS', 'JavaScript'], live: 'https://sohail995320.github.io/kygnus-pk/', code: 'https://github.com/sohail995320/kygnus-pk' },
 ]
 
 function useReveal() {
@@ -34,10 +34,102 @@ function Counter({ to, decimals = 0, suffix = '' }) {
   return <span ref={ref}>{v.toFixed(decimals)}{suffix}</span>
 }
 
+
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function Particles() {
+  const ref = useRef(null)
+  useEffect(() => {
+    if (reduced()) return
+    const cv = ref.current, ctx = cv.getContext('2d')
+    let w, h, pts = [], raf, mouse = { x: -999, y: -999 }
+    const resize = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 1.5)
+      w = innerWidth; h = innerHeight
+      cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px'
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      const n = Math.min(90, Math.floor(w * h / 16000))
+      pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.8 + .6 }))
+    }
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h)
+      for (const p of pts) {
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy
+        if (d2 < 14400) { const d = Math.sqrt(d2) || 1; p.x += dx / d * 1.6; p.y += dy / d * 1.6 }
+        p.x += p.vx; p.y += p.vy
+        if (p.x < 0 || p.x > w) p.vx *= -1
+        if (p.y < 0 || p.y > h) p.vy *= -1
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fillStyle = 'rgba(52,211,153,.75)'; ctx.fill()
+      }
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+        const a = pts[i], b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy
+        if (d2 < 12100) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.strokeStyle = `rgba(45,212,191,${(1 - d2 / 12100) * .28})`; ctx.stroke() }
+      }
+      raf = requestAnimationFrame(draw)
+    }
+    const move = e => { const t = e.touches ? e.touches[0] : e; mouse = { x: t.clientX, y: t.clientY } }
+    const vis = () => { cancelAnimationFrame(raf); if (!document.hidden) draw() }
+    resize(); draw()
+    addEventListener('resize', resize); addEventListener('pointermove', move, { passive: true }); addEventListener('touchmove', move, { passive: true }); document.addEventListener('visibilitychange', vis)
+    return () => { cancelAnimationFrame(raf); removeEventListener('resize', resize); removeEventListener('pointermove', move); removeEventListener('touchmove', move); document.removeEventListener('visibilitychange', vis) }
+  }, [])
+  return <canvas ref={ref} className="particles" aria-hidden="true" />
+}
+
+function Scramble({ text }) {
+  const [out, setOut] = useState(text)
+  const run = () => {
+    if (reduced()) return
+    const chars = '!<>-_\\/[]{}—=+*^?#01'; let frame = 0
+    const id = setInterval(() => {
+      frame++
+      setOut(text.split('').map((c, i) => c === ' ' ? ' ' : (frame > i * 2 + 4 ? c : chars[Math.floor(Math.random() * chars.length)])).join(''))
+      if (frame > text.length * 2 + 6) { clearInterval(id); setOut(text) }
+    }, 34)
+  }
+  useEffect(() => { const t = setTimeout(run, 950); return () => clearTimeout(t) }, [])
+  return <span onMouseEnter={run}>{out}</span>
+}
+
+function Magnetic({ children, className, href }) {
+  const ref = useRef(null)
+  const move = e => {
+    if (!matchMedia('(pointer:fine)').matches || reduced()) return
+    const r = ref.current.getBoundingClientRect()
+    ref.current.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .32}px)`
+  }
+  return <a ref={ref} className={className + ' magnetic'} href={href} onMouseMove={move} onMouseLeave={() => ref.current.style.transform = ''}>{children}</a>
+}
+
+const TERM = ['$ sohail build --for your-business', '✓ website ......... live on Google', '✓ booking system .. tokens + WhatsApp', '✓ ledger/khata .... balances + reports', '✓ AI/ML ........... predictions ready', '→ digital solution shipped 🚀']
+function Terminal() {
+  const [lines, setLines] = useState(0)
+  useEffect(() => {
+    if (reduced()) { setLines(TERM.length); return }
+    const id = setInterval(() => setLines(v => v >= TERM.length ? 0 : v + 1), 850)
+    return () => clearInterval(id)
+  }, [])
+  return (
+    <div className="terminal reveal" aria-label="Terminal showing services being built">
+      <div className="term-bar"><span /><span /><span /><em>sohail@dir: ~/your-idea</em></div>
+      <pre>{TERM.slice(0, lines).join('\n')}{lines < TERM.length ? '\n▌' : ''}</pre>
+    </div>
+  )
+}
+
 export default function App() {
-  const [role, setRole] = useState(0); const [typed, setTyped] = useState('')
+  const [role, setRole] = useState(0); const [typed, setTyped] = useState(''); const [loading, setLoading] = useState(true); const [progress, setProgress] = useState(0)
   const glowRef = useRef(null)
   useReveal()
+  useEffect(() => { const t = setTimeout(() => setLoading(false), reduced() ? 50 : 900); return () => clearTimeout(t) }, [])
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - innerHeight
+      setProgress(max > 0 ? scrollY / max : 0)
+      document.documentElement.style.setProperty('--sy', scrollY + 'px')
+    }
+    onScroll(); addEventListener('scroll', onScroll, { passive: true }); return () => removeEventListener('scroll', onScroll)
+  }, [])
   useEffect(() => { // typing roles
     const word = ROLES[role]; let i = 0, del = false, t
     const step = () => {
@@ -46,14 +138,21 @@ export default function App() {
     }; t = setTimeout(step, 300); return () => clearTimeout(t)
   }, [role])
   useEffect(() => { // cursor glow desktop
-    const move = e => { if (glowRef.current) glowRef.current.style.transform = `translate(${e.clientX - 300}px,${e.clientY - 300}px)` }
+    const move = e => {
+      if (glowRef.current) glowRef.current.style.transform = `translate(${e.clientX - 300}px,${e.clientY - 300}px)`
+      const card = e.target.closest && e.target.closest('.card,.project,.skill')
+      if (card) { const r = card.getBoundingClientRect(); card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%'); card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%') }
+    }
     window.addEventListener('pointermove', move); return () => window.removeEventListener('pointermove', move)
   }, [])
-  const tilt = e => { const r = e.currentTarget.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; e.currentTarget.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-4px)` }
+  const tilt = e => { const r = e.currentTarget.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; e.currentTarget.style.transform = `perspective(900px) rotateY(${x * 9}deg) rotateX(${-y * 9}deg) translateY(-5px) scale(1.015)`; e.currentTarget.style.setProperty('--mx', ((x + .5) * 100) + '%'); e.currentTarget.style.setProperty('--my', ((y + .5) * 100) + '%') }
   const untilt = e => { e.currentTarget.style.transform = '' }
 
   return (
     <div className="page">
+      {loading && <div className="preloader" aria-hidden="true"><div className="pre-logo">SK<span>.</span></div><div className="pre-bar"><i /></div><p>SOHAIL KHAN · DIGITAL SOLUTIONS</p></div>}
+      <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
+      <Particles />
       <div className="aurora" aria-hidden="true"><span className="orb o1" /><span className="orb o2" /><span className="orb o3" /><span className="gridbg" /></div>
       <div className="cursor-glow" ref={glowRef} aria-hidden="true" />
       <header className="nav">
@@ -66,11 +165,11 @@ export default function App() {
         <section className="hero">
           <div className="hero-text">
             <p className="badge reveal in"><span className="dot" /> Dir, Khyber Pakhtunkhwa · Pakistan</p>
-            <h1>I provide <span className="grad">digital solutions</span> for your idea or business</h1><p className="byline">— Sohail Khan, developer from Dir, Pakistan</p>
+            <h1>I provide <span className="grad"><Scramble text="digital solutions" /></span> for your idea or business</h1><p className="byline">— Sohail Khan, developer from Dir, Pakistan</p>
             <p className="role">{typed}<span className="caret" /></p>
             <p className="lead">Websites, web apps, AI/ML solutions and complete business systems — booking, ledger/khata, dashboards and Google presence. Built end-to-end, bilingual Urdu/English/Arabic, and proven live for clients in Pakistan and Saudi Arabia.</p>
             <div className="cta-row">
-              <a className="btn primary" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project →</a><a className="btn ghost" href="#projects">See proof of work</a>
+              <Magnetic className="btn primary" href="mailto:sohailkhan995320@gmail.com?subject=Start%20my%20project">Start your project →</Magnetic><a className="btn ghost" href="#projects">See proof of work</a>
               <a className="btn ghost" href="https://github.com/sohail995320" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
             <div className="stats">
@@ -80,7 +179,7 @@ export default function App() {
               <div><strong>2028</strong><span>Expected graduation</span></div>
             </div>
           </div>
-          <div className="photo-wrap reveal in">
+          <div className="photo-wrap reveal in tilt-glare" onMouseMove={tilt} onMouseLeave={untilt}>
             <div className="photo-ring" aria-hidden="true" />
             <img src={photo} alt="Sohail Khan" width="800" height="987" />
             <div className="photo-card"><strong>COMSATS Abbottabad</strong><span>BS Software Engineering · Entering 5th semester, 1 Feb 2027</span></div>
@@ -88,6 +187,8 @@ export default function App() {
         </section>
 
         <div className="marquee" aria-hidden="true"><div className="marquee-track">{[...SKILLS, ...SKILLS].map((s, i) => <span key={i}>{s} ✦</span>)}</div></div>
+        <div className="big-marquee" aria-hidden="true"><div className="big-track">{[0,1].map(k => <span key={k}>DIGITAL SOLUTIONS <b>✦</b> WEBSITES <b>✦</b> AI/ML <b>✦</b> BUSINESS SYSTEMS <b>✦</b> </span>)}</div></div>
+        <section className="section term-section"><Terminal /></section>
 
         
         <section id="services" className="section reveal">
@@ -116,7 +217,8 @@ export default function App() {
           <p className="kicker reveal">Proof of work</p><h2 className="reveal">Real projects,<br />real businesses.</h2>
           <div className="projects">
             {PROJECTS.map((p, i) => (
-              <article key={p.name} className={`project reveal ${p.featured ? 'featured' : ''}`} style={{ transitionDelay: `${(i % 3) * 90}ms` }} onMouseMove={tilt} onMouseLeave={untilt}>
+              <article key={p.name} className={`project reveal tilt-glare ${p.featured ? 'featured' : ''}`} style={{ transitionDelay: `${(i % 3) * 90}ms` }} onMouseMove={tilt} onMouseLeave={untilt}>
+                <div className="part" style={{ '--hue': p.hue }} aria-hidden="true"><span>{p.name.slice(0, 1)}</span><i /></div>
                 <p className="ptag">{p.tag}</p><h3>{p.name}</h3><p>{p.desc}</p>
                 <div className="tech">{p.tech.map(t => <span key={t}>{t}</span>)}</div>
                 <div className="plinks">{p.live && <a href={p.live} target="_blank" rel="noreferrer">Live site ↗</a>}<a href={p.code} target="_blank" rel="noreferrer">Code ↗</a></div>
@@ -134,7 +236,7 @@ export default function App() {
           <p className="kicker">Start your project</p><h2>Have an idea?<br /><span className="grad">Let's build it.</span></h2>
           <p>Tell me about your idea or business — website, app, AI solution or complete system. I reply personally. Research internships and collaboration welcome too.</p>
           <div className="cta-row center">
-            <a className="btn primary" href="mailto:sohailkhan995320@gmail.com">sohailkhan995320@gmail.com</a>
+            <Magnetic className="btn primary" href="mailto:sohailkhan995320@gmail.com">sohailkhan995320@gmail.com</Magnetic>
             <a className="btn ghost" href="https://github.com/sohail995320" target="_blank" rel="noreferrer">github.com/sohail995320 ↗</a>
           </div>
         </section>
