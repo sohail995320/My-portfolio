@@ -131,8 +131,10 @@ function ProjectCover({ p, onPlay }) {
         <strong className="cover-name">{p.name}</strong>
         <span className="cover-cat">{p.cat}</span>
       </span>
-      <span className="cover-play" aria-hidden="true"><span className="play-tri" /></span>
-      <span className="cover-play-label" aria-hidden="true">{p.live ? '▶ Live preview' : '▶ Animated demo'}</span>
+      <span className="cover-overlay" aria-hidden="true">
+        <span className="cover-play"><span className="play-tri" /></span>
+        <span className="cover-play-label">{p.live ? 'Live preview' : 'Animated demo'}</span>
+      </span>
     </button>
   )
 }
@@ -158,10 +160,16 @@ function DemoPanel({ p }) {
 }
 
 function PreviewModal({ p, onClose }) {
+  const [loaded, setLoaded] = useState(false)
+  const [slow, setSlow] = useState(false)
+  const frameSrc = p.live && p.live.includes('sohail995320.github.io/sahulat')
+    ? 'https://sohail995320.github.io/sahulat/?preview=1'
+    : p.live
   useEffect(() => {
     const esc = e => e.key === 'Escape' && onClose()
     addEventListener('keydown', esc); document.body.style.overflow = 'hidden'
-    return () => { removeEventListener('keydown', esc); document.body.style.overflow = '' }
+    const t = setTimeout(() => setSlow(true), 4000)
+    return () => { removeEventListener('keydown', esc); document.body.style.overflow = ''; clearTimeout(t) }
   }, [onClose])
   return (
     <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label={`${p.name} live preview`}>
@@ -175,7 +183,26 @@ function PreviewModal({ p, onClose }) {
           <button type="button" className="modal-close" onClick={onClose} aria-label="Close preview">✕</button>
         </div>
         {p.live
-          ? <iframe className="modal-frame" src={p.live} title={`${p.name} live website`} loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" />
+          ? (
+            <div className="modal-frame-wrap">
+              {!loaded && (
+                <div className="modal-loading" role="status">
+                  <span className="modal-spinner" aria-hidden="true" />
+                  <p>Loading {p.name}…</p>
+                  {slow && <a className="modal-fallback-open" href={p.live} target="_blank" rel="noreferrer">Preview slow? Open full site ↗</a>}
+                </div>
+              )}
+              <iframe
+                className="modal-frame"
+                src={frameSrc}
+                title={`${p.name} live website`}
+                loading="eager"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                referrerPolicy="strict-origin-when-cross-origin"
+                onLoad={() => setLoaded(true)}
+              />
+            </div>
+          )
           : <DemoPanel p={p} />}
       </div>
     </div>
