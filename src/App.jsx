@@ -12,13 +12,13 @@ const TOOLBOX = [
   ['Tools', ['Git & GitHub', 'GitHub Actions', 'Docker']],
 ]
 const PROJECTS = [
-  { name: 'HealthPredict AI', icon: 'pulse', cat: 'AI / ML · Healthcare', tag: 'ML · Healthcare · Group project (team of 3)', hue: 160, desc: 'Diabetes and heart-disease prediction with Random Forest pipelines, trained in notebooks and now running live in your browser — move the sliders, risk updates instantly.', tech: ['Python', 'scikit-learn', 'Random Forest'], live: 'https://sohail995320.github.io/healthpredict-ai/', code: 'https://github.com/sohail995320/healthpredict-ai', featured: true, outcome: 'Two disease-risk models, live in the browser' },
-  { name: 'Sahulat سہولت', icon: 'calendar', cat: 'Health Platform · Dir', tag: 'Health Platform · Dir, Pakistan', hue: 190, desc: '“Har sahulat, ek jagah” — bilingual Urdu/English doctor discovery and appointment booking with clinic dashboards, tokens and WhatsApp.', tech: ['React', 'Firebase', 'Firestore'], live: 'https://sohail995320.github.io/sahulat/', code: 'https://github.com/sohail995320/sahulat', featured: true, outcome: 'Patients book in Urdu, clinics manage tokens live' },
-  { name: 'Mustaqim Air Services', icon: 'plane', cat: 'Travel Platform · Timergara', tag: 'Travel Platform · Timergara', hue: 210, desc: 'Bilingual travel-agency platform: bookings, customer portal, payments, ledger, reports and PDF/Excel exports.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://mustaqim-air-services.web.app/', code: 'https://github.com/sohail995320/mustaqim-air-services', outcome: 'Indexed on Google, bookings to ledger in one system' },
-  { name: 'Smart Ledger', icon: 'ledger', cat: 'SaaS · Bilingual Khata', tag: 'SaaS · Bilingual Khata', hue: 150, desc: 'English/Urdu ledger SaaS for small businesses — customers, suppliers, balances, reversals and printable statements with row-level security.', tech: ['React', 'TypeScript', 'Supabase'], live: 'https://still-feather-a923.sohailkhan995320.workers.dev/', code: 'https://github.com/sohail995320/smart-ledger', outcome: 'Khata, balances and statements without paper registers' },
-  { name: 'Bilal Field Support', icon: 'shield', cat: 'Client Website · Saudi Arabia', tag: 'Client Website · Saudi Arabia', hue: 35, desc: 'English/Arabic RTL business website for a Saudi field-support company — 8 services, request form and WhatsApp contact.', tech: ['React', 'TypeScript', 'Firebase'], live: 'https://bilal-field-support.web.app/', code: 'https://github.com/sohail995320/bilal-field-support', outcome: 'Saudi client live on Google with Arabic RTL site' },
-  { name: 'School Management System', icon: 'school', cat: 'Full-Stack System', tag: 'Full-Stack Practice Project', hue: 260, desc: 'School administration system with tested workflows, built solo as a full-stack practice project — try the interactive demo.', tech: ['Node.js', 'PostgreSQL', 'React'], live: 'https://sohail995320.github.io/school-management/', code: 'https://github.com/sohail995320/school-management', outcome: '36/36 workflow tests passing' },
-  { name: 'Kygnus PK', icon: 'droplet', cat: 'Client Website · Engine Oils', tag: 'Client Website · Engine Oils', hue: 20, desc: 'Product website for an engine-oil brand with catalogue pages and contact flow.', tech: ['HTML', 'CSS', 'JavaScript'], live: 'https://sohail995320.github.io/kygnus-pk/', code: 'https://github.com/sohail995320/kygnus-pk', outcome: 'Client product catalogue live on GitHub Pages' },
+  { name: 'HealthPredict AI', icon: 'pulse', cat: 'AI / ML · Healthcare', tag: 'ML · Healthcare · Group project (team of 3)', hue: 160, desc: 'Diabetes and heart-disease prediction with Random Forest pipelines, trained in notebooks and now running live in your browser — move the sliders, risk updates instantly.', tech: ['Python', 'scikit-learn', 'Random Forest'], url: 'https://sohail995320.github.io/healthpredict-ai/', code: 'https://github.com/sohail995320/healthpredict-ai', featured: true, outcome: 'Two disease-risk models, live in the browser' },
+  { name: 'Sahulat سہولت', icon: 'calendar', cat: 'Health Platform · Dir', tag: 'Health Platform · Dir, Pakistan', hue: 190, desc: '“Har sahulat, ek jagah” — bilingual Urdu/English doctor discovery and appointment booking with clinic dashboards, tokens and WhatsApp. Live demo — doctor listings are sample data until real clinics onboard.', tech: ['React', 'Firebase', 'Firestore'], url: 'https://sohail995320.github.io/sahulat/', code: 'https://github.com/sohail995320/sahulat', featured: true, outcome: 'Demo: patients book in Urdu, clinics manage tokens' },
+  { name: 'Mustaqim Air Services', icon: 'plane', cat: 'Travel Platform · Timergara', tag: 'Travel Platform · Timergara', hue: 210, desc: 'Bilingual travel-agency platform: bookings, customer portal, payments, ledger, reports and PDF/Excel exports.', tech: ['React', 'TypeScript', 'Supabase'], url: 'https://mustaqim-air-services.web.app/', code: 'https://github.com/sohail995320/mustaqim-air-services', outcome: 'Indexed on Google, bookings to ledger in one system' },
+  { name: 'Smart Ledger', icon: 'ledger', cat: 'SaaS · Bilingual Khata', tag: 'SaaS · Bilingual Khata', hue: 150, desc: 'English/Urdu ledger SaaS for small businesses — customers, suppliers, balances, reversals and printable statements with row-level security.', tech: ['React', 'TypeScript', 'Supabase'], url: 'https://still-feather-a923.sohailkhan995320.workers.dev/', code: 'https://github.com/sohail995320/smart-ledger', outcome: 'Khata, balances and statements without paper registers' },
+  { name: 'Bilal Field Support', icon: 'shield', cat: 'Client Website · Saudi Arabia', tag: 'Client Website · Saudi Arabia', hue: 35, desc: 'English/Arabic RTL business website for a Saudi field-support company — 8 services, request form and WhatsApp contact.', tech: ['React', 'TypeScript', 'Firebase'], url: 'https://bilal-field-support.web.app/', code: 'https://github.com/sohail995320/bilal-field-support', outcome: 'Saudi client live on Google with Arabic RTL site' },
+  { name: 'School Management System', icon: 'school', cat: 'Full-Stack System', tag: 'Full-Stack Practice Project', hue: 260, desc: 'School administration system with tested workflows, built solo as a full-stack practice project — try the interactive demo.', tech: ['Node.js', 'PostgreSQL', 'React'], url: 'https://sohail995320.github.io/school-management/', code: 'https://github.com/sohail995320/school-management', outcome: '36/36 workflow tests passing' },
+  { name: 'Kygnus PK', icon: 'droplet', cat: 'Client Website · Engine Oils', tag: 'Client Website · Engine Oils', hue: 20, desc: 'Product website for an engine-oil brand with catalogue pages and contact flow.', tech: ['HTML', 'CSS', 'JavaScript'], url: 'https://sohail995320.github.io/kygnus-pk/', code: 'https://github.com/sohail995320/kygnus-pk', outcome: 'Client product catalogue live on GitHub Pages' },
 ]
 
 function useReveal() {
@@ -154,36 +154,47 @@ function DemoPanel({ p }) {
 }
 
 function PreviewModal({ p, onClose }) {
+  const modalRef = useRef(null); const closeRef = useRef(null)
   const [loaded, setLoaded] = useState(false)
   const [slow, setSlow] = useState(false)
-  const frameSrc = p.live && p.live.includes('sohail995320.github.io/sahulat')
+  const frameSrc = p.url && p.url.includes('sohail995320.github.io/sahulat')
     ? 'https://sohail995320.github.io/sahulat/?preview=1'
-    : p.live
+    : p.url
   useEffect(() => {
-    const esc = e => e.key === 'Escape' && onClose()
-    addEventListener('keydown', esc); document.body.style.overflow = 'hidden'
+    const prevFocus = document.activeElement
+    closeRef.current?.focus()
+    const onKey = e => {
+      if (e.key === 'Escape') { onClose(); return }
+      if (e.key !== 'Tab' || !modalRef.current) return
+      const els = [...modalRef.current.querySelectorAll('a[href],button:not([disabled]),iframe,[tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent !== null || el === document.activeElement)
+      if (!els.length) return
+      const first = els[0], last = els[els.length - 1]
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+    }
+    addEventListener('keydown', onKey); document.body.style.overflow = 'hidden'
     const t = setTimeout(() => setSlow(true), 4000)
-    return () => { removeEventListener('keydown', esc); document.body.style.overflow = ''; clearTimeout(t) }
+    return () => { removeEventListener('keydown', onKey); document.body.style.overflow = ''; clearTimeout(t); prevFocus?.focus?.() }
   }, [onClose])
   return (
     <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label={`${p.name} live preview`}>
-      <div className="modal" onClick={e => e.stopPropagation()}>
+      <div ref={modalRef} className="modal" onClick={e => e.stopPropagation()}>
         <div className="modal-bar">
           <span className="modal-dots" aria-hidden="true"><i /><i /><i /></span>
           <strong>{p.name}</strong>
-          <span className="modal-url">{p.live ? p.live.replace('https://', '') : 'animated demo'}</span>
-          {p.live && <a className="modal-open" href={p.live} target="_blank" rel="noreferrer">Open full site ↗</a>}
-          {!p.live && <a className="modal-open" href={p.code} target="_blank" rel="noreferrer">GitHub ↗</a>}
-          <button type="button" className="modal-close" onClick={onClose} aria-label="Close preview">✕</button>
+          <span className="modal-url">{p.url ? p.url.replace('https://', '') : 'animated demo'}</span>
+          {p.url && <a className="modal-open" href={p.url} target="_blank" rel="noreferrer"aria-label={`Open full site: ${p.name}`} target="_blank" rel="noreferrer">Open full site ↗</a>}
+          {!p.url && <a className="modal-open" href={p.code} target="_blank" rel="noreferrer">GitHub ↗</a>}
+          <button ref={closeRef} type="button" className="modal-close" onClick={onClose} aria-label={`Close ${p.name} preview`}>✕</button>
         </div>
-        {p.live
+        {p.url
           ? (
             <div className="modal-frame-wrap">
               {!loaded && (
                 <div className="modal-loading" role="status">
                   <span className="modal-spinner" aria-hidden="true" />
                   <p>Loading {p.name}…</p>
-                  {slow && <a className="modal-fallback-open" href={p.live} target="_blank" rel="noreferrer">Preview slow? Open full site ↗</a>}
+                  {slow && <a className="modal-fallback-open" href={p.url} target="_blank" rel="noreferrer"aria-label={`Open full site: ${p.name}`} target="_blank" rel="noreferrer">Preview slow? Open full site ↗</a>}
                 </div>
               )}
               <iframe
@@ -252,6 +263,7 @@ export default function App() {
 
   return (
     <div className="page">
+      <a className="skip-link" href="#main">Skip to content</a>
       {loading && <div className="preloader" aria-hidden="true"><div className="pre-logo">SK<span>.</span></div><div className="pre-bar"><i /></div><p>SOHAIL KHAN · DIGITAL SOLUTIONS</p></div>}
       <div className="scroll-progress" ref={progRef} aria-hidden="true" />
       <Particles />
@@ -263,13 +275,13 @@ export default function App() {
         <a className="nav-cta" href={WA_LINK} target="_blank" rel="noreferrer">Start your project</a>
       </header>
 
-      <main id="top">
+      <main id="main"><span id="top" />
         <section className="hero">
           <svg className="route-line" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true"><path className="route-path" d="M-20 430 C 220 430, 300 150, 560 150 S 940 360, 1220 120" fill="none"/><circle className="route-dot" r="7"><animateMotion dur="9s" repeatCount="indefinite" path="M-20 430 C 220 430, 300 150, 560 150 S 940 360, 1220 120"/></circle><circle className="route-pin" cx="560" cy="150" r="5"/><circle className="route-pin" cx="940" cy="300" r="5"/></svg>
           <div className="hero-text">
             <p className="badge reveal in"><span className="dot" /> Available for new projects · Dir, Pakistan</p>
             <h1>I provide <span className="grad">digital solutions</span> for your idea or business</h1><p className="byline">— Sohail Khan</p>
-            <p className="role" aria-label={ROLES[role]}><span aria-hidden="true">{typed}</span><span className="caret" aria-hidden="true" /></p>
+            <p className="role"><span className="sr-only">Services: {ROLES.join(', ')}</span><span aria-hidden="true">{typed}</span><span className="caret" aria-hidden="true" /></p>
             <p className="lead">Websites, web apps, AI/ML solutions and complete business systems — booking, ledger/khata, dashboards and Google presence. Built end-to-end, bilingual Urdu/English/Arabic, and proven live for clients in Pakistan and Saudi Arabia.</p>
             <div className="cta-row">
               <Magnetic className="btn primary" href={WA_LINK} target="_blank">Start your project →</Magnetic><a className="btn ghost" href="#projects">See proof of work</a>
@@ -322,7 +334,7 @@ export default function App() {
                 <div className="part" style={{ '--hue': p.hue }}><ProjectCover p={p} onPlay={setPreview} index={i} /></div>
                 <p className="ptag">{p.tag}</p><h3>{p.name}</h3><p>{p.desc}</p>
                 <p className="outcome">{p.outcome}</p><div className="tech">{p.tech.map(t => <span key={t}>{t}</span>)}</div>
-                <div className="plinks"><button type="button" className="preview-link" onClick={() => setPreview(p)}>{p.live ? 'Live preview ↗' : 'Animated demo ↗'}</button>{p.live && <a href={p.live} target="_blank" rel="noreferrer">Live site ↗</a>}<a href={p.code} target="_blank" rel="noreferrer">Code ↗</a></div>
+                <div className="plinks"><button type="button" className="preview-link" onClick={() => setPreview(p)} aria-label={`Live preview: ${p.name}`}>Live preview ↗</button>{p.url && <a href={p.url} target="_blank" rel="noreferrer" aria-label={`Live site: ${p.name}`}>Live site ↗</a>}<a href={p.code} target="_blank" rel="noreferrer" aria-label={`Code: ${p.name}`}>Code ↗</a></div>
               </article>
             ))}
             <article className="project cta-card reveal tilt-glare" onMouseMove={tilt} onMouseLeave={untilt}>
@@ -377,7 +389,7 @@ export default function App() {
           </div>
         </section>
       </main>
-      <a className="wa-float" href={WA_LINK} target="_blank" rel="noreferrer" aria-label="Chat with Sohail on WhatsApp">
+      <a className="wa-float" href={WA_LINK} aria-label="Chat with Sohail on WhatsApp">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
         <span>WhatsApp</span>
       </a>
