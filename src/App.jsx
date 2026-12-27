@@ -265,6 +265,7 @@ export default function App() {
 
       <main id="top">
         <section className="hero">
+          <svg className="route-line" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true"><path className="route-path" d="M-20 430 C 220 430, 300 150, 560 150 S 940 360, 1220 120" fill="none"/><circle className="route-dot" r="7"><animateMotion dur="9s" repeatCount="indefinite" path="M-20 430 C 220 430, 300 150, 560 150 S 940 360, 1220 120"/></circle><circle className="route-pin" cx="560" cy="150" r="5"/><circle className="route-pin" cx="940" cy="300" r="5"/></svg>
           <div className="hero-text">
             <p className="badge reveal in"><span className="dot" /> Available for new projects · Dir, Pakistan</p>
             <h1>I provide <span className="grad">digital solutions</span> for your idea or business</h1><p className="byline">— Sohail Khan</p>

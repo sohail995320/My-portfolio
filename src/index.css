@@ -523,3 +523,23 @@ section[id]{scroll-margin-top:92px}
   .photo-card span{font-size:14px}
 }
 .section-lead{color:#b8cbdc;font-size:17.5px;line-height:1.65;max-width:760px;margin:-14px 0 30px}
+
+/* ===== v20 Uber Base-inspired polish: route line, bands, pills, less noise ===== */
+.hero{position:relative}
+.route-line{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+.hero>*:not(.route-line){position:relative;z-index:1}
+.route-path{stroke:rgba(52,211,153,.4);stroke-width:2.5;stroke-dasharray:10 12;stroke-linecap:round;animation:routeDash 22s linear infinite}
+@keyframes routeDash{to{stroke-dashoffset:-440}}
+.route-dot{fill:#34d399;filter:drop-shadow(0 0 10px rgba(52,211,153,.9))}
+.route-pin{fill:#07121f;stroke:rgba(110,231,183,.8);stroke-width:2}
+/* alternating section bands, subtle */
+#about,#process{background:linear-gradient(180deg,rgba(148,197,255,.035),rgba(148,197,255,.015));border-block:1px solid rgba(148,197,255,.07)}
+#projects,#faq{background:transparent}
+/* pill consistency */
+.badge,.skill,.tag,.ptag,.nav-cta,.btn{border-radius:999px}
+.skill{padding:8px 15px}
+/* reduce visual noise */
+.orb{opacity:.35}
+.big-track{opacity:.5}
+@media(prefers-reduced-motion:reduce){.route-path{animation:none}.route-dot{display:none}}
+@media(max-width:680px){.route-line{opacity:.35}}
