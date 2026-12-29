@@ -551,3 +551,5 @@ section[id]{scroll-margin-top:92px}
 :focus-visible{outline:3px solid #6ee7b7!important;outline-offset:3px;border-radius:6px}
 .plinks{margin-top:auto!important;padding-top:14px}
 footer{padding-bottom:110px!important}
+
+footer nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}

@@ -183,7 +183,7 @@ function PreviewModal({ p, onClose }) {
           <span className="modal-dots" aria-hidden="true"><i /><i /><i /></span>
           <strong>{p.name}</strong>
           <span className="modal-url">{p.url ? p.url.replace('https://', '') : 'animated demo'}</span>
-          {p.url && <a className="modal-open" href={p.url} target="_blank" rel="noreferrer"aria-label={`Open full site: ${p.name}`} target="_blank" rel="noreferrer">Open full site ↗</a>}
+          {p.url && <a className="modal-open" href={p.url} target="_blank" rel="noreferrer" aria-label={`Open full site: ${p.name}`}>Open full site ↗</a>}
           {!p.url && <a className="modal-open" href={p.code} target="_blank" rel="noreferrer">GitHub ↗</a>}
           <button ref={closeRef} type="button" className="modal-close" onClick={onClose} aria-label={`Close ${p.name} preview`}>✕</button>
         </div>
@@ -194,7 +194,7 @@ function PreviewModal({ p, onClose }) {
                 <div className="modal-loading" role="status">
                   <span className="modal-spinner" aria-hidden="true" />
                   <p>Loading {p.name}…</p>
-                  {slow && <a className="modal-fallback-open" href={p.url} target="_blank" rel="noreferrer"aria-label={`Open full site: ${p.name}`} target="_blank" rel="noreferrer">Preview slow? Open full site ↗</a>}
+                  {slow && <a className="modal-fallback-open" href={p.url} target="_blank" rel="noreferrer" aria-label={`Open full site: ${p.name}`}>Preview slow? Open full site ↗</a>}
                 </div>
               )}
               <iframe
@@ -297,7 +297,7 @@ export default function App() {
           </div>
           <figure className="photo-wrap reveal in tilt-glare" onMouseMove={tilt} onMouseLeave={untilt}>
             <div className="photo-ring" aria-hidden="true" />
-            <div className="photo-frame"><img src={photo} alt="Sohail Khan" width="800" height="1000" /></div>
+            <div className="photo-frame"><img src={photo} alt="Sohail Khan, website developer from Dir, Pakistan" width="800" height="1000" fetchPriority="high" decoding="async" /></div>
             <figcaption className="photo-card"><strong>BS Software Engineering · COMSATS</strong><span>Entering 5th semester · 1 Feb 2027</span></figcaption>
           </figure>
         </section>
@@ -393,7 +393,7 @@ export default function App() {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
         <span>WhatsApp</span>
       </a>
-      <footer><span>SK<span className="grad">.</span></span><p>© 2026 Sohail Khan · Dir, Pakistan · Built with React</p><a href="#top">Back to top ↑</a></footer>
+      <footer><span>SK<span className="grad">.</span></span><p>© 2026 Sohail Khan · Website developer, Dir, Pakistan · Built with React</p><nav aria-label="Footer"><a href="#services">Services</a><a href="#projects">Work</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="https://sohail995320.github.io/sahulat/" target="_blank" rel="noreferrer">Sahulat سہولت ↗</a></nav><a href="#top">Back to top ↑</a></footer>
       {preview && <PreviewModal p={preview} onClose={() => setPreview(null)} />}
     </div>
   )
