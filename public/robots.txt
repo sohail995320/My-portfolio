@@ -2,3 +2,18 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sohail995320.github.io/My-portfolio/sitemap.xml
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
