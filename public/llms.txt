@@ -1,0 +1,21 @@
+# Sohail Khan — Digital Solutions Pakistan
+
+> Sohail Khan is a BS Software Engineering student at COMSATS University Islamabad, Abbottabad Campus, building websites, booking systems and digital solutions for businesses and ideas in Pakistan. Contact by DM.
+
+## Projects
+- Sahulat: doctor appointment and service platform for Dir, Pakistan — https://sohail995320.github.io/sahulat/
+- Mustaqim Air Services: travel agency website with booking portal, Timergara — https://mustaqim-air-services.web.app/
+- Bilal Field Support: field support services website, Saudi Arabia — https://bilal-field-support.web.app/
+- Kygnus Private Limited: official distributor website, Pakistan — https://sohail995320.github.io/kygnus-pk/
+- Smart Ledger: free online khata app for shops — https://still-feather-a923.sohailkhan995320.workers.dev/
+- HealthPredict AI: diabetes and heart disease prediction demo (group project) — https://sohail995320.github.io/healthpredict-ai/
+
+## Services
+- Business websites, mobile-friendly and SEO-ready
+- Booking and appointment systems
+- Dashboards and management systems
+- Digital solutions for ideas and businesses
+
+## Links
+- Portfolio: https://sohail995320.github.io/My-portfolio/
+- GitHub: https://github.com/sohail995320
